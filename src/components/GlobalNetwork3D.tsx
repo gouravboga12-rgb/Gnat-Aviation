@@ -228,10 +228,13 @@ export default function GlobalNetwork3D() {
         return;
       }
 
-      const w = container.clientWidth || 480;
-      const h = container.clientHeight || 360;
+      const w = container.clientWidth || 320;
+      const h = container.clientHeight || 270;
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
-      renderer.setSize(w, h);
+      renderer.setSize(w, h, false);
+      renderer.domElement.style.width = "100%";
+      renderer.domElement.style.height = "100%";
+      renderer.domElement.style.display = "block";
       container.innerHTML = "";
       container.appendChild(renderer.domElement);
 
@@ -380,11 +383,11 @@ export default function GlobalNetwork3D() {
 
     const resizeObs = new ResizeObserver(() => {
       if (!container) return;
-      const cw = container.clientWidth || 480;
-      const ch = container.clientHeight || 360;
+      const cw = container.clientWidth || 320;
+      const ch = container.clientHeight || 270;
       camera.aspect = cw / ch;
       camera.updateProjectionMatrix();
-      renderer.setSize(cw, ch);
+      renderer.setSize(cw, ch, false);
     });
     resizeObs.observe(container);
 
@@ -465,24 +468,25 @@ export default function GlobalNetwork3D() {
 
   return (
     <div className="rounded-2xl border border-[#2B5C9E]/30 bg-[#07172D] studio-3d-bg shadow-xl overflow-hidden">
-      <div className="flex items-center justify-between px-4 py-3 bg-[#0B2545] border-b border-white/10 text-xs text-[#DCE6F2]">
-        <span className="font-semibold tracking-wider uppercase flex items-center gap-2">
-          <Globe2 className="w-4 h-4 text-[#F0B000]" />
-          Global Engineering &amp; MRO Network
+      <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 sm:px-4 py-3 bg-[#0B2545] border-b border-white/10 text-[11px] sm:text-xs text-[#DCE6F2]">
+        <span className="font-semibold tracking-wider uppercase flex items-center gap-2 min-w-0">
+          <Globe2 className="w-4 h-4 text-[#F0B000] shrink-0" />
+          <span className="truncate">Global Engineering Network</span>
         </span>
-        <span className="text-[#A9C4E8] font-semibold">
-          4 Countries • 24/7 Dispatch
+        <span className="text-[#A9C4E8] font-semibold shrink-0">
+          4 Countries • 24/7
         </span>
       </div>
 
-      <div className="relative h-[320px] sm:h-[360px] select-none cursor-grab active:cursor-grabbing">
+      <div className="relative h-[270px] sm:h-[350px] select-none cursor-grab active:cursor-grabbing">
         {!isReady && (
           <div className="absolute inset-0 z-10 skeleton-shimmer-dark" />
         )}
         <div ref={mountRef} className="w-full h-full" />
-        <div className="pointer-events-none absolute bottom-2.5 left-3 px-2.5 py-1 rounded bg-[#08192F]/85 border border-white/10 text-[11px] text-[#DCE6F2]/85">
-          Drag globe or select a regional station below
-        </div>
+      </div>
+
+      <div className="bg-[#08192F] border-t border-white/10 px-3.5 sm:px-4 py-2 text-[11px] text-[#A9C4E8]">
+        Drag globe or select a regional station below
       </div>
 
       <div className="bg-[#07162A] border-t border-white/10 p-4">

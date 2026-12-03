@@ -38,7 +38,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 bg-white/98 backdrop-blur-md border-b border-[#E2EAF4] shadow-[0_2px_14px_rgba(11,37,69,0.06)]">
       <div className="tri-bar" />
-      <div className="max-w-[1240px] mx-auto px-5 sm:px-8 py-3 flex items-center justify-between gap-4">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-8 py-3 flex items-center justify-between gap-3">
         <Link
           href="/"
           className="flex items-center shrink-0 focus:outline-none"

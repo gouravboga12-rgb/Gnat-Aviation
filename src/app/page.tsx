@@ -82,16 +82,31 @@ export default function HomePage() {
 
   return (
     <div className="w-full overflow-x-clip">
-      {/* HERO SECTION (#07172D -> #133B70 Clean Atmospheric Aerospace Backdrop) */}
-      <section className="bg-hero-aerospace text-white relative overflow-hidden">
+      {/* HERO SECTION (Unified twilight backdrop on desktop; dedicated upper photo + clean white lower 3D area on mobile/tablet) */}
+      <section className="relative overflow-hidden bg-white lg:bg-[#07172D]">
+        {/* Desktop Full-Hero Background Image + Overlay */}
+        <img
+          src="/images/hero-aviation-bg.jpg"
+          alt=""
+          aria-hidden="true"
+          className="hidden lg:block absolute inset-0 w-full h-full object-cover object-center scale-[1.01]"
+        />
+        <div
+          aria-hidden="true"
+          className="hidden lg:block absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              "linear-gradient(100deg, rgba(7, 23, 45, 0.88) 0%, rgba(11, 37, 69, 0.72) 50%, rgba(7, 23, 45, 0.62) 100%)",
+          }}
+        />
         <svg
           aria-hidden="true"
           viewBox="0 0 1440 320"
           preserveAspectRatio="none"
-          className="absolute bottom-0 left-0 right-0 w-full h-44 pointer-events-none opacity-30"
+          className="hidden lg:block absolute bottom-0 left-0 right-0 w-full h-36 pointer-events-none opacity-35"
         >
           <path
-            d="M0,320 Q720,160 1440,290"
+            d="M0,320 Q720,165 1440,290"
             fill="none"
             stroke="url(#homeHeroArc)"
             strokeWidth="1.5"
@@ -104,90 +119,118 @@ export default function HomePage() {
             </linearGradient>
           </defs>
         </svg>
-        <div className="max-w-[1240px] mx-auto px-5 sm:px-8 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
-          {/* Left Copy */}
-          <div className="lg:col-span-6" data-aos="fade-right">
-            <div className="flex items-center gap-3 mb-4">
-              <span className="w-8 h-[2px] bg-[#F0B000]" />
-              <span className="text-[13px] tracking-[3px] font-semibold text-[#F0B000] uppercase">
-                AERO ENGINE SERVICES
-              </span>
-            </div>
-            <h1 className="font-display text-4xl sm:text-[52px] leading-[1.12] tracking-tight text-white font-semibold">
-              Aero engine consultancy and lifecycle management in India
-            </h1>
-            <p className="text-[19px] sm:text-[20px] leading-[1.55] text-[#DCE6F2] my-6 max-w-[560px]">
-              Localization, optimization and lifecycle management for aero engines, from on-wing support to lease return.
-            </p>
-            <div className="flex flex-wrap gap-3.5">
-              <Link
-                href="/contact/"
-                className="inline-flex items-center gap-2 bg-[#F0B000] hover:bg-[#dfa400] text-[#0B2545] px-7 py-3.5 rounded font-semibold text-[17px] transition-colors shadow-md"
-              >
-                <span>Request a quote</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/services/"
-                className="inline-flex items-center gap-2 border border-[#A9C4E8] hover:bg-white/10 text-white px-7 py-3.5 rounded font-semibold text-[17px] transition-colors"
-              >
-                <span>Our services</span>
-              </Link>
-            </div>
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-[16px] text-[#DCE6F2]">
-              <span className="inline-flex items-center gap-2">
-                <Phone className="w-4 h-4 text-[#F0B000]" />
-                <span>24/7 AOG assistance:</span>
-                <a
-                  href={SITE_INFO.phoneHref}
-                  className="text-white font-semibold hover:text-[#F0B000] transition-colors"
+
+        <div className="lg:max-w-[1240px] lg:mx-auto lg:px-8 lg:py-20 grid grid-cols-1 lg:grid-cols-12 lg:gap-12 items-center relative z-10">
+          {/* Left Copy (On mobile & tablet, only this upper banner displays the twilight MRO hangar background image) */}
+          <div
+            className="lg:col-span-6 min-w-0 relative overflow-hidden bg-[#07172D] lg:bg-transparent text-white px-4 sm:px-8 lg:px-0 py-11 sm:py-14 lg:py-0"
+            data-aos="fade-right"
+          >
+            <img
+              src="/images/hero-aviation-bg.jpg"
+              alt=""
+              aria-hidden="true"
+              className="lg:hidden absolute inset-0 w-full h-full object-cover object-[72%_42%]"
+            />
+            <div
+              aria-hidden="true"
+              className="lg:hidden absolute inset-0 pointer-events-none"
+              style={{
+                background:
+                  "linear-gradient(145deg, rgba(7, 23, 45, 0.82) 0%, rgba(11, 37, 69, 0.64) 55%, rgba(7, 23, 45, 0.78) 100%)",
+              }}
+            />
+
+            <div className="relative z-10">
+              <div className="flex items-center gap-3 mb-3 sm:mb-4">
+                <span className="w-7 h-[2px] bg-[#F0B000] shrink-0" />
+                <span className="text-xs sm:text-[13px] tracking-[2.5px] sm:tracking-[3px] font-semibold text-[#F0B000] uppercase">
+                  AERO ENGINE SERVICES
+                </span>
+              </div>
+              <h1 className="font-display text-[32px] sm:text-[46px] lg:text-[52px] leading-[1.13] tracking-tight text-white font-semibold">
+                Aero engine consultancy and lifecycle management in India
+              </h1>
+              <p className="text-[16px] sm:text-[19px] lg:text-[20px] leading-[1.55] text-[#DCE6F2] my-5 sm:my-6 max-w-[560px]">
+                Localization, optimization and lifecycle management for aero engines, from on-wing support to lease return.
+              </p>
+              <div className="flex flex-col sm:flex-row flex-wrap gap-3">
+                <Link
+                  href="/contact/"
+                  className="inline-flex items-center justify-center gap-2 bg-[#F0B000] hover:bg-[#dfa400] text-[#0B2545] px-6 sm:px-7 py-3.5 rounded font-semibold text-[16px] sm:text-[17px] transition-colors shadow-md"
                 >
-                  {SITE_INFO.phone}
-                </a>
-              </span>
-              <span className="text-white/30 hidden sm:inline">•</span>
-              <span className="text-sm text-[#A9C4E8]">
-                Hyderabad • Dubai • USA • Canada
-              </span>
+                  <span>Request a quote</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  href="/services/"
+                  className="inline-flex items-center justify-center gap-2 border border-[#A9C4E8] bg-[#07172D]/35 hover:bg-white/10 text-white px-6 sm:px-7 py-3.5 rounded font-semibold text-[16px] sm:text-[17px] transition-colors"
+                >
+                  <span>Our services</span>
+                </Link>
+              </div>
+              <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px] sm:text-[16px] text-[#DCE6F2]">
+                <span className="inline-flex items-center gap-2">
+                  <Phone className="w-4 h-4 text-[#F0B000] shrink-0" />
+                  <span>24/7 AOG:</span>
+                  <a
+                    href={SITE_INFO.phoneHref}
+                    className="text-white font-semibold hover:text-[#F0B000] transition-colors"
+                  >
+                    {SITE_INFO.phone}
+                  </a>
+                </span>
+                <span className="text-white/30 hidden sm:inline">•</span>
+                <span className="text-xs sm:text-sm text-[#A9C4E8]">
+                  Hyderabad • Dubai • USA • Canada
+                </span>
+              </div>
             </div>
           </div>
 
-          {/* Right 3D Propulsion Model & Studio Render Switcher */}
-          <div className="lg:col-span-6" data-aos="fade-left" data-aos-delay="100">
-            <div className="flex justify-end mb-3">
-              <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[#061428]/90 border border-white/15 backdrop-blur-sm">
+          {/* Right 3D Model Column (Clean WHITE backdrop on mobile & tablet; transparent over desktop twilight hero) */}
+          <div
+            className="lg:col-span-6 min-w-0 bg-white lg:bg-transparent px-4 sm:px-8 lg:px-0 py-7 sm:py-10 lg:py-0"
+            data-aos="fade-left"
+            data-aos-delay="100"
+          >
+            <div className="flex justify-center lg:justify-end mb-3">
+              <div className="grid grid-cols-3 lg:inline-flex w-full lg:w-auto items-center gap-1 p-1 rounded-lg bg-[#EEF3F9] lg:bg-[#061428]/90 border border-[#D5DFEA] lg:border-white/15 backdrop-blur-sm">
                 <button
                   type="button"
                   onClick={() => setHeroView("3d")}
-                  className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${
+                  className={`px-2 sm:px-3 py-1.5 rounded-md text-[11px] sm:text-xs font-semibold transition-all text-center whitespace-nowrap ${
                     heroView === "3d"
-                      ? "bg-[#F0B000] text-[#0B2545] shadow-sm"
-                      : "text-[#DCE6F2] hover:text-white hover:bg-white/10"
+                      ? "bg-[#0B2545] text-white lg:bg-[#F0B000] lg:text-[#0B2545] shadow-sm"
+                      : "text-[#3F4A5A] hover:text-[#0B2545] lg:text-[#DCE6F2] lg:hover:text-white lg:hover:bg-white/10"
                   }`}
                 >
-                  Interactive 3D Engine
+                  <span className="sm:hidden">3D Engine</span>
+                  <span className="hidden sm:inline">Interactive 3D Engine</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setHeroView("video")}
-                  className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${
+                  className={`px-2 sm:px-3 py-1.5 rounded-md text-[11px] sm:text-xs font-semibold transition-all text-center whitespace-nowrap ${
                     heroView === "video"
-                      ? "bg-[#F0B000] text-[#0B2545] shadow-sm"
-                      : "text-[#DCE6F2] hover:text-white hover:bg-white/10"
+                      ? "bg-[#0B2545] text-white lg:bg-[#F0B000] lg:text-[#0B2545] shadow-sm"
+                      : "text-[#3F4A5A] hover:text-[#0B2545] lg:text-[#DCE6F2] lg:hover:text-white lg:hover:bg-white/10"
                   }`}
                 >
-                  Aerospace Video Reel
+                  <span className="sm:hidden">Video Reel</span>
+                  <span className="hidden sm:inline">Aerospace Video Reel</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setHeroView("cutaway")}
-                  className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${
+                  className={`px-2 sm:px-3 py-1.5 rounded-md text-[11px] sm:text-xs font-semibold transition-all text-center whitespace-nowrap ${
                     heroView === "cutaway"
-                      ? "bg-[#F0B000] text-[#0B2545] shadow-sm"
-                      : "text-[#DCE6F2] hover:text-white hover:bg-white/10"
+                      ? "bg-[#0B2545] text-white lg:bg-[#F0B000] lg:text-[#0B2545] shadow-sm"
+                      : "text-[#3F4A5A] hover:text-[#0B2545] lg:text-[#DCE6F2] lg:hover:text-white lg:hover:bg-white/10"
                   }`}
                 >
-                  3D Cutaway Render
+                  <span className="sm:hidden">3D Cutaway</span>
+                  <span className="hidden sm:inline">3D Cutaway Render</span>
                 </button>
               </div>
             </div>

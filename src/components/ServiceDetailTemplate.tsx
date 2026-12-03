@@ -73,7 +73,7 @@ export default function ServiceDetailTemplate({
       {/* Main Content + Contextual 3D Visual (#FFFFFF) */}
       <section className="bg-white py-16 sm:py-20">
         <div className="max-w-[1240px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-6" data-aos="fade-right">
+          <div className="lg:col-span-6 min-w-0" data-aos="fade-right">
             <div className="tri-accent" />
             <div className="text-[13px] tracking-[2.5px] font-semibold text-[#2B5C9E] uppercase mb-2">
               TECHNICAL OVERVIEW
@@ -103,7 +103,7 @@ export default function ServiceDetailTemplate({
             </Link>
           </div>
 
-          <div className="lg:col-span-6" data-aos="fade-left">
+          <div className="lg:col-span-6 min-w-0" data-aos="fade-left">
             {visualType === "turbofan" && (
               <DynamicTurbofanEngine3D
                 initialZone={engineZone}
@@ -120,7 +120,7 @@ export default function ServiceDetailTemplate({
       {/* Execution Workflow & Client Deliverables (#F5F8FC) */}
       <section className="bg-[#F5F8FC] py-16 sm:py-20">
         <div className="max-w-[1240px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-7" data-aos="fade-up">
+          <div className="lg:col-span-7 min-w-0" data-aos="fade-up">
             <div className="tri-accent" />
             <div className="text-[13px] tracking-[2.5px] font-semibold text-[#2B5C9E] uppercase mb-2">
               DELIVERY METHODOLOGY
@@ -148,7 +148,7 @@ export default function ServiceDetailTemplate({
             </div>
           </div>
 
-          <div className="lg:col-span-5 space-y-6" data-aos="fade-up" data-aos-delay="100">
+          <div className="lg:col-span-5 min-w-0 space-y-6" data-aos="fade-up" data-aos-delay="100">
             <div className="bg-white rounded-xl border border-[#D5DFEA] overflow-hidden shadow-sm">
               {videoSrc ? (
                 <div className="bg-[#07172D]">

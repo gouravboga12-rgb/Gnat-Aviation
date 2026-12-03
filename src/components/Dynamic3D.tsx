@@ -23,14 +23,14 @@ export const DynamicTurbofanEngine3D = dynamic<{
   headerTitle?: string;
 }>(() => import("@/components/TurbofanEngine3D"), {
   ssr: false,
-  loading: () => <Model3DFallback heightClass="h-[520px]" />,
+  loading: () => <Model3DFallback heightClass="h-[380px] sm:h-[520px]" />,
 });
 
 export const DynamicTurbineAirfoil3D = dynamic(
   () => import("@/components/TurbineAirfoil3D"),
   {
     ssr: false,
-    loading: () => <Model3DFallback heightClass="h-[420px]" />,
+    loading: () => <Model3DFallback heightClass="h-[340px] sm:h-[420px]" />,
   }
 );
 
@@ -38,6 +38,6 @@ export const DynamicGlobalNetwork3D = dynamic(
   () => import("@/components/GlobalNetwork3D"),
   {
     ssr: false,
-    loading: () => <Model3DFallback heightClass="h-[460px]" />,
+    loading: () => <Model3DFallback heightClass="h-[360px] sm:h-[460px]" />,
   }
 );

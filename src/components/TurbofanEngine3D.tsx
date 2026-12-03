@@ -195,10 +195,13 @@ export default function TurbofanEngine3D({
         return;
       }
 
-      const width = container.clientWidth || 560;
-      const height = container.clientHeight || 420;
+      const width = container.clientWidth || 320;
+      const height = container.clientHeight || 270;
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
-      renderer.setSize(width, height);
+      renderer.setSize(width, height, false);
+      renderer.domElement.style.width = "100%";
+      renderer.domElement.style.height = "100%";
+      renderer.domElement.style.display = "block";
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.15;
       container.innerHTML = "";
@@ -655,11 +658,11 @@ export default function TurbofanEngine3D({
 
       const resizeObs = new ResizeObserver(() => {
         if (!container) return;
-        const w = container.clientWidth || 560;
-        const h = container.clientHeight || 420;
+        const w = container.clientWidth || 320;
+        const h = container.clientHeight || 270;
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
-        renderer.setSize(w, h);
+        renderer.setSize(w, h, false);
       });
       resizeObs.observe(container);
 
@@ -739,11 +742,15 @@ export default function TurbofanEngine3D({
         s.currentElevation += (s.targetElevation - s.currentElevation) * 0.08;
         s.currentDist += (s.targetDist - s.currentDist) * 0.08;
 
+        // Scale distance gently on narrow mobile containers so engine never clips
+        const aspectFactor = camera.aspect < 1.15 ? 1.18 / Math.max(0.78, camera.aspect) : 1;
+        const effectiveDist = s.currentDist * Math.min(aspectFactor, 1.42);
+
         camera.position.x =
-          Math.sin(s.currentAzimuth) * Math.cos(s.currentElevation) * s.currentDist;
-        camera.position.y = Math.sin(s.currentElevation) * s.currentDist;
+          Math.sin(s.currentAzimuth) * Math.cos(s.currentElevation) * effectiveDist;
+        camera.position.y = Math.sin(s.currentElevation) * effectiveDist;
         camera.position.z =
-          Math.cos(s.currentAzimuth) * Math.cos(s.currentElevation) * s.currentDist;
+          Math.cos(s.currentAzimuth) * Math.cos(s.currentElevation) * effectiveDist;
         camera.lookAt(0, 0, -0.1);
 
         renderer.render(scene, camera);
@@ -792,12 +799,12 @@ export default function TurbofanEngine3D({
   return (
     <div className="relative rounded-2xl border border-white/15 bg-[#07172D] studio-3d-bg shadow-[0_24px_60px_-15px_rgba(0,0,0,0.65)] overflow-hidden">
       {/* Top Engineering Telemetry Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-[#08192F] border-b border-white/10 text-xs">
-        <div className="flex items-center gap-2 text-[#DCE6F2] font-semibold tracking-wider uppercase">
-          <span className="inline-block w-2 h-2 rounded-full bg-[#F0B000] animate-pulse" />
-          <span>{headerTitle}</span>
+      <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 sm:px-4 py-2.5 bg-[#08192F] border-b border-white/10 text-[11px] sm:text-xs">
+        <div className="flex items-center gap-2 text-[#DCE6F2] font-semibold tracking-wider uppercase min-w-0">
+          <span className="inline-block w-2 h-2 rounded-full bg-[#F0B000] animate-pulse shrink-0" />
+          <span className="truncate">{headerTitle}</span>
         </div>
-        <div className="flex items-center gap-3 font-mono text-[#A9C4E8]">
+        <div className="flex items-center gap-2.5 font-mono text-[#A9C4E8] shrink-0">
           <span>{currentPower.n1}</span>
           <span className="text-white/25">|</span>
           <span className="text-[#F0B000]">{currentPower.egt}</span>
@@ -807,7 +814,7 @@ export default function TurbofanEngine3D({
       {/* 3D Canvas Area */}
       <div
         className={`relative w-full ${
-          compact ? "h-[320px] sm:h-[360px]" : "h-[380px] sm:h-[430px]"
+          compact ? "h-[260px] sm:h-[350px]" : "h-[270px] sm:h-[400px]"
         } select-none cursor-grab active:cursor-grabbing`}
       >
         {!isReady && (
@@ -815,7 +822,7 @@ export default function TurbofanEngine3D({
             aria-hidden="true"
             className="absolute inset-0 z-20 flex flex-col items-center justify-center p-6 skeleton-shimmer-dark"
           >
-            <div className="w-24 h-24 rounded-full border-4 border-dashed border-[#A9C4E8]/35 animate-spin" />
+            <div className="w-20 h-20 rounded-full border-4 border-dashed border-[#A9C4E8]/35 animate-spin" />
           </div>
         )}
 
@@ -829,15 +836,15 @@ export default function TurbofanEngine3D({
           <div ref={mountRef} className="w-full h-full" />
         )}
 
-        {/* Controls */}
-        <div className="absolute top-3 right-3 z-10 flex flex-wrap gap-1.5">
+        {/* Top-Right Quick View Controls */}
+        <div className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 z-10 flex items-center gap-1.5">
           <button
             type="button"
             onClick={() => setCutawayMode((prev) => !prev)}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-semibold transition-all border ${
+            className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded text-[11px] sm:text-xs font-semibold transition-all border ${
               cutawayMode
                 ? "bg-[#F0B000] text-[#0B2545] border-[#F0B000] shadow"
-                : "bg-[#0B2545]/85 text-white border-white/20 hover:bg-[#12386B]"
+                : "bg-[#0B2545]/90 text-white border-white/20 hover:bg-[#12386B]"
             }`}
           >
             {cutawayMode ? (
@@ -851,7 +858,7 @@ export default function TurbofanEngine3D({
           <button
             type="button"
             onClick={() => setAutoSpin((prev) => !prev)}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded text-xs font-semibold bg-[#0B2545]/85 text-white border border-white/20 hover:bg-[#12386B] transition-colors"
+            className="inline-flex items-center justify-center w-8 h-8 rounded text-xs font-semibold bg-[#0B2545]/90 text-white border border-white/20 hover:bg-[#12386B] transition-colors"
             aria-label={autoSpin ? "Pause rotation" : "Resume rotation"}
           >
             {autoSpin ? (
@@ -869,19 +876,21 @@ export default function TurbofanEngine3D({
               stateRef.current.targetElevation = 0.14;
               stateRef.current.targetDist = 6.2;
             }}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded text-xs font-semibold bg-[#0B2545]/85 text-white border border-white/20 hover:bg-[#12386B] transition-colors"
+            className="inline-flex items-center justify-center w-8 h-8 rounded text-xs font-semibold bg-[#0B2545]/90 text-white border border-white/20 hover:bg-[#12386B] transition-colors"
             aria-label="Reset camera view"
           >
             <RotateCcw className="w-3.5 h-3.5" />
           </button>
         </div>
+      </div>
 
-        <div className="pointer-events-none absolute bottom-3 left-3 z-10 px-2.5 py-1 rounded bg-[#08192F]/80 border border-white/10 text-[11px] text-[#DCE6F2]/85">
-          Drag to orbit 360° • Select engine stage below
-        </div>
-
-        <div className="absolute bottom-3 right-3 z-10 flex items-center gap-1 bg-[#08192F]/90 border border-white/15 rounded p-1">
-          <Gauge className="w-3.5 h-3.5 text-[#F0B000] ml-1.5 mr-0.5" />
+      {/* Non-overlapping Control & Thrust Strip (mobile + desktop clean row) */}
+      <div className="bg-[#08192F]/95 border-t border-white/10 px-3.5 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <span className="text-[11px] text-[#A9C4E8]">
+          Drag 3D model to orbit • Tap stage below
+        </span>
+        <div className="flex items-center gap-1 bg-[#061326] border border-white/15 rounded p-1">
+          <Gauge className="w-3.5 h-3.5 text-[#F0B000] ml-1 mr-0.5" />
           {(["idle", "cruise", "takeoff"] as PowerSetting[]).map((mode) => (
             <button
               key={mode}
@@ -900,7 +909,7 @@ export default function TurbofanEngine3D({
       </div>
 
       {/* Interactive Stage Selector */}
-      <div className="bg-[#08192F] border-t border-white/10 p-4">
+      <div className="bg-[#071528] border-t border-white/10 p-3.5 sm:p-4">
         <div className="flex flex-wrap gap-1.5 mb-3">
           {ENGINE_ZONES.map((zone) => {
             const active = activeZone === zone.id;

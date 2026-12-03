@@ -36,10 +36,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${fraunces.variable} ${sourceSans.variable}`}>
-      <body className="min-h-screen flex flex-col bg-white text-[#3F4A5A]">
+      <body className="min-h-screen flex flex-col bg-white text-[#3F4A5A] overflow-x-clip">
         <AOSInitializer />
         <Header />
-        <main className="flex-1">
+        <main className="flex-1 overflow-x-clip">
           <PageTransition>{children}</PageTransition>
         </main>
         <Footer />

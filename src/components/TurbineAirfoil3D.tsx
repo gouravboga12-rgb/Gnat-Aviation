@@ -49,10 +49,13 @@ export default function TurbineAirfoil3D() {
         return;
       }
 
-      const w = container.clientWidth || 500;
-      const h = container.clientHeight || 380;
+      const w = container.clientWidth || 320;
+      const h = container.clientHeight || 270;
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
-      renderer.setSize(w, h);
+      renderer.setSize(w, h, false);
+      renderer.domElement.style.width = "100%";
+      renderer.domElement.style.height = "100%";
+      renderer.domElement.style.display = "block";
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.2;
       container.innerHTML = "";
@@ -191,11 +194,11 @@ export default function TurbineAirfoil3D() {
 
       const resizeObs = new ResizeObserver(() => {
         if (!container) return;
-        const cw = container.clientWidth || 500;
-        const ch = container.clientHeight || 380;
+        const cw = container.clientWidth || 320;
+        const ch = container.clientHeight || 270;
         camera.aspect = cw / ch;
         camera.updateProjectionMatrix();
-        renderer.setSize(cw, ch);
+        renderer.setSize(cw, ch, false);
       });
       resizeObs.observe(container);
 
@@ -235,11 +238,14 @@ export default function TurbineAirfoil3D() {
         s.currentAzimuth += (s.targetAzimuth - s.currentAzimuth) * 0.08;
         s.currentElevation += (s.targetElevation - s.currentElevation) * 0.08;
 
+        const aspectFactor = camera.aspect < 1.1 ? 1.15 / Math.max(0.8, camera.aspect) : 1;
+        const effectiveDist = dist * Math.min(aspectFactor, 1.35);
+
         camera.position.x =
-          Math.sin(s.currentAzimuth) * Math.cos(s.currentElevation) * dist;
-        camera.position.y = Math.sin(s.currentElevation) * dist;
+          Math.sin(s.currentAzimuth) * Math.cos(s.currentElevation) * effectiveDist;
+        camera.position.y = Math.sin(s.currentElevation) * effectiveDist;
         camera.position.z =
-          Math.cos(s.currentAzimuth) * Math.cos(s.currentElevation) * dist;
+          Math.cos(s.currentAzimuth) * Math.cos(s.currentElevation) * effectiveDist;
         camera.lookAt(0, 0, 0);
 
         renderer.render(scene, camera);
@@ -281,41 +287,41 @@ export default function TurbineAirfoil3D() {
 
   return (
     <div className="rounded-2xl border border-[#2B5C9E]/30 bg-[#07172D] studio-3d-bg shadow-xl overflow-hidden">
-      <div className="flex items-center justify-between px-4 py-2.5 bg-[#0B2545] border-b border-white/10 text-xs text-[#DCE6F2]">
-        <span className="font-semibold tracking-wider uppercase flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-[#F0B000]" />
-          3D HPT Rotor &amp; Single-Crystal Airfoil Stage
+      <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 sm:px-4 py-2.5 bg-[#0B2545] border-b border-white/10 text-[11px] sm:text-xs text-[#DCE6F2]">
+        <span className="font-semibold tracking-wider uppercase flex items-center gap-2 min-w-0">
+          <span className="w-2 h-2 rounded-full bg-[#F0B000] shrink-0" />
+          <span className="truncate">3D HPT Rotor &amp; Airfoil Stage</span>
         </span>
-        <span className="text-[#A9C4E8] font-mono">LLP / DER Inspection</span>
+        <span className="text-[#A9C4E8] font-mono shrink-0">LLP / DER</span>
       </div>
 
-      <div className="relative h-[340px] sm:h-[380px] select-none cursor-grab active:cursor-grabbing">
+      <div className="relative h-[270px] sm:h-[360px] select-none cursor-grab active:cursor-grabbing">
         {!isReady && (
           <div className="absolute inset-0 z-10 skeleton-shimmer-dark" />
         )}
         <div ref={mountRef} className="w-full h-full" />
 
-        <div className="absolute top-3 right-3 flex flex-wrap gap-1.5">
+        <div className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 flex flex-wrap gap-1.5">
           <button
             type="button"
             onClick={() => setThermalOverlay((p) => !p)}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-semibold border transition-colors ${
+            className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded text-[11px] sm:text-xs font-semibold border transition-colors ${
               thermalOverlay
                 ? "bg-[#F0B000] text-[#0B2545] border-[#F0B000]"
-                : "bg-[#0B2545]/85 text-white border-white/20 hover:bg-[#12386B]"
+                : "bg-[#0B2545]/90 text-white border-white/20 hover:bg-[#12386B]"
             }`}
           >
             <Flame className="w-3.5 h-3.5" />
-            <span>Thermal Profile</span>
+            <span>Thermal</span>
           </button>
 
           <button
             type="button"
             onClick={() => setWireframeInspect((p) => !p)}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-semibold border transition-colors ${
+            className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded text-[11px] sm:text-xs font-semibold border transition-colors ${
               wireframeInspect
                 ? "bg-white text-[#0B2545] border-white"
-                : "bg-[#0B2545]/85 text-white border-white/20 hover:bg-[#12386B]"
+                : "bg-[#0B2545]/90 text-white border-white/20 hover:bg-[#12386B]"
             }`}
           >
             <Layers className="w-3.5 h-3.5" />
@@ -328,16 +334,16 @@ export default function TurbineAirfoil3D() {
               stateRef.current.targetAzimuth = 0.45;
               stateRef.current.targetElevation = 0.28;
             }}
-            className="inline-flex items-center px-2.5 py-1.5 rounded text-xs bg-[#0B2545]/85 text-white border border-white/20 hover:bg-[#12386B]"
+            className="inline-flex items-center justify-center w-8 h-8 rounded text-xs bg-[#0B2545]/90 text-white border border-white/20 hover:bg-[#12386B]"
             aria-label="Reset rotor view"
           >
             <RotateCcw className="w-3.5 h-3.5" />
           </button>
         </div>
+      </div>
 
-        <div className="pointer-events-none absolute bottom-3 left-3 px-2.5 py-1 rounded bg-[#08192F]/85 border border-white/10 text-[11px] text-[#DCE6F2]/85">
-          32-Blade Stage • Drag to inspect airfoil geometry
-        </div>
+      <div className="bg-[#08192F] border-t border-white/10 px-3.5 sm:px-4 py-2.5 text-[11px] text-[#A9C4E8]">
+        32-Blade Single-Crystal Stage • Drag to inspect airfoil geometry
       </div>
     </div>
   );

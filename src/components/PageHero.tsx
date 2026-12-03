@@ -43,12 +43,12 @@ export default function PageHero({
         </defs>
       </svg>
 
-      <div className="max-w-[1240px] mx-auto px-5 sm:px-8 py-14 sm:py-20 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-8 py-10 sm:py-20 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className={image ? "lg:col-span-7 min-w-0" : "lg:col-span-12 min-w-0"}>
             <nav
               aria-label="Breadcrumb"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-[#BFD3EC] mb-6 px-3.5 py-1.5 rounded-full bg-white/[0.08] border border-white/15 backdrop-blur-sm"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-[#BFD3EC] mb-4 sm:mb-6 px-3.5 py-1.5 rounded-full bg-white/[0.08] border border-white/15 backdrop-blur-sm"
             >
               <Link href="/" className="hover:text-white transition-colors">
                 Home
@@ -57,17 +57,17 @@ export default function PageHero({
               <span className="text-white font-semibold">{breadcrumb}</span>
             </nav>
 
-            <div className="flex items-center gap-3 mb-3.5">
+            <div className="flex items-center gap-3 mb-3">
               <span className="w-7 h-[2px] rounded-full bg-[#F0B000] shrink-0" />
-              <span className="text-xs sm:text-[13px] tracking-[2.8px] font-semibold text-[#F0B000] uppercase">
+              <span className="text-xs sm:text-[13px] tracking-[2.4px] sm:tracking-[2.8px] font-semibold text-[#F0B000] uppercase">
                 {eyebrow}
               </span>
             </div>
 
-            <h1 className="font-display text-3xl sm:text-[46px] text-white font-semibold leading-[1.13] tracking-tight">
+            <h1 className="font-display text-[28px] sm:text-[46px] text-white font-semibold leading-[1.15] tracking-tight">
               {title}
             </h1>
-            <p className="text-[17px] sm:text-[19px] leading-[1.6] text-[#DCE6F2] mt-4 max-w-[660px] mb-0 font-normal">
+            <p className="text-[16px] sm:text-[19px] leading-[1.6] text-[#DCE6F2] mt-3.5 sm:mt-4 max-w-[660px] mb-0 font-normal">
               {subtitle}
             </p>
           </div>
