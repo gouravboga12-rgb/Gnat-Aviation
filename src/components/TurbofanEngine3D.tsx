@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
-import { Eye, Layers, RotateCcw, Play, Pause, Gauge } from "lucide-react";
+import { Eye, Layers, RotateCcw, Play, Pause } from "lucide-react";
 
 export type EngineZoneId =
   | "all"
@@ -11,7 +11,6 @@ export type EngineZoneId =
   | "combustor"
   | "turbine"
   | "exhaust";
-type PowerSetting = "idle" | "cruise" | "takeoff";
 
 interface ZoneSpec {
   id: EngineZoneId;
@@ -99,15 +98,6 @@ const ENGINE_ZONES: ZoneSpec[] = [
   },
 ];
 
-const POWER_SPEEDS: Record<
-  PowerSetting,
-  { rpmMult: number; n1: string; egt: string }
-> = {
-  idle: { rpmMult: 0.48, n1: "21.4% N1", egt: "438°C EGT" },
-  cruise: { rpmMult: 1.25, n1: "86.8% N1", egt: "812°C EGT" },
-  takeoff: { rpmMult: 2.15, n1: "98.5% N1", egt: "945°C EGT" },
-};
-
 interface TurbofanEngine3DProps {
   compact?: boolean;
   defaultCutaway?: boolean;
@@ -127,7 +117,6 @@ export default function TurbofanEngine3D({
   const [cutawayMode, setCutawayMode] = useState(defaultCutaway);
   const [autoSpin, setAutoSpin] = useState(true);
   const [activeZone, setActiveZone] = useState<EngineZoneId>(initialZone);
-  const [power, setPower] = useState<PowerSetting>("cruise");
 
   const startZone =
     ENGINE_ZONES.find((z) => z.id === initialZone) || ENGINE_ZONES[0];
@@ -136,7 +125,6 @@ export default function TurbofanEngine3D({
     cutawayMode: defaultCutaway,
     autoSpin: true,
     activeZone: initialZone,
-    power: "cruise" as PowerSetting,
     targetAzimuth: startZone.cameraAzimuth,
     targetElevation: startZone.cameraElevation,
     targetDist: startZone.cameraDist,
@@ -156,10 +144,6 @@ export default function TurbofanEngine3D({
   useEffect(() => {
     stateRef.current.autoSpin = autoSpin;
   }, [autoSpin]);
-
-  useEffect(() => {
-    stateRef.current.power = power;
-  }, [power]);
 
   useEffect(() => {
     stateRef.current.activeZone = activeZone;
@@ -694,7 +678,7 @@ export default function TurbofanEngine3D({
 
         const dt = Math.min(clock.getDelta(), 0.05);
         const s = stateRef.current;
-        const speedMult = POWER_SPEEDS[s.power].rpmMult;
+        const speedMult = 1.25;
 
         fanGroup.rotation.z -= dt * 3.8 * speedMult;
         compRotors.forEach((r, i) => {
@@ -794,7 +778,6 @@ export default function TurbofanEngine3D({
 
   const currentZoneSpec =
     ENGINE_ZONES.find((z) => z.id === activeZone) || ENGINE_ZONES[0];
-  const currentPower = POWER_SPEEDS[power];
 
   return (
     <div className="relative rounded-2xl border border-white/15 bg-[#07172D] studio-3d-bg shadow-[0_24px_60px_-15px_rgba(0,0,0,0.65)] overflow-hidden">
@@ -805,9 +788,9 @@ export default function TurbofanEngine3D({
           <span className="truncate">{headerTitle}</span>
         </div>
         <div className="flex items-center gap-2.5 font-mono text-[#A9C4E8] shrink-0">
-          <span>{currentPower.n1}</span>
+          <span>86.8% N1</span>
           <span className="text-white/25">|</span>
-          <span className="text-[#F0B000]">{currentPower.egt}</span>
+          <span className="text-[#F0B000]">812°C EGT</span>
         </div>
       </div>
 
@@ -884,28 +867,11 @@ export default function TurbofanEngine3D({
         </div>
       </div>
 
-      {/* Non-overlapping Control & Thrust Strip (mobile + desktop clean row) */}
-      <div className="bg-[#08192F]/95 border-t border-white/10 px-3.5 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      {/* Orbit Hint Strip */}
+      <div className="bg-[#08192F]/95 border-t border-white/10 px-3.5 sm:px-4 py-2">
         <span className="text-[11px] text-[#A9C4E8]">
           Drag 3D model to orbit • Tap stage below
         </span>
-        <div className="flex items-center gap-1 bg-[#061326] border border-white/15 rounded p-1">
-          <Gauge className="w-3.5 h-3.5 text-[#F0B000] ml-1 mr-0.5" />
-          {(["idle", "cruise", "takeoff"] as PowerSetting[]).map((mode) => (
-            <button
-              key={mode}
-              type="button"
-              onClick={() => setPower(mode)}
-              className={`px-2 py-0.5 rounded text-[11px] font-semibold uppercase transition-colors ${
-                power === mode
-                  ? "bg-[#F0B000] text-[#0B2545]"
-                  : "text-[#DCE6F2] hover:text-white"
-              }`}
-            >
-              {mode}
-            </button>
-          ))}
-        </div>
       </div>
 
       {/* Interactive Stage Selector */}
