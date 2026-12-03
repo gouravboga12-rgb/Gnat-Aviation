@@ -1,0 +1,595 @@
+export interface ServiceDetail {
+  id: string;
+  slug: string;
+  href: string;
+  title: string;
+  shortTitle: string;
+  category: string;
+  summary: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  highlights: string[];
+  deliverables: string[];
+  metrics: { label: string; value: string }[];
+  workflowSteps: { step: string; title: string; detail: string }[];
+}
+
+export interface EngineFamily {
+  id: string;
+  segment: "NARROWBODY" | "WIDEBODY" | "SMALL AND REGIONAL";
+  name: string;
+  models: string[];
+  aircraft: string;
+  thrustRange: string;
+  oems: string;
+  summary: string;
+  capabilities: string[];
+  criticalComponents: string[];
+  defaultZone: "fan" | "compressor" | "combustor" | "turbine" | "exhaust";
+}
+
+export interface InsightArticle {
+  id: string;
+  category: "PROJECT" | "NEWS" | "INSIGHT";
+  date: string;
+  readTime: string;
+  title: string;
+  excerpt: string;
+  image: string;
+  gradient: string;
+  keyTakeaways: string[];
+  body: string[];
+}
+
+export const SITE_INFO = {
+  name: "GNAT Aviation",
+  tagline: "Aero engine consultancy and lifecycle management in India",
+  phone: "+91 91772 32304",
+  phoneHref: "tel:+919177232304",
+  email: "info@gnataviation.com",
+  emailHref: "mailto:info@gnataviation.com",
+  ceo: "Niranjan Kumar",
+  mission: [
+    "We inspire and educate customers with new technologies and services support.",
+    "Manage & maintain aero engines and aircraft with utmost priority, engineering rigor & dedication.",
+  ],
+  offices: {
+    hyderabadHq: {
+      title: "Hyderabad Operational HQ",
+      badge: "India Headquarters",
+      address:
+        "Sy. No. 98, 8A (1/4), Mammidipally Special Economic Zone, GMR Aerospace & Industrial Park, near Rajiv Gandhi International Airport, Hyderabad 500108, Telangana, India",
+      focus:
+        "On-wing AOG dispatch, engine consultancy, records audit & engineering operations.",
+    },
+    hyderabadReg: {
+      title: "Hyderabad Registered Office",
+      badge: "Corporate Registry",
+      address:
+        "22-44/7/A/1, Jai Bhavani Nagar, Rallaguda, Shamshabad Mandal, Hyderabad 501218, Telangana, India",
+      focus:
+        "Corporate administration, statutory compliance & vendor coordination.",
+    },
+    dubai: {
+      title: "Dubai Regional Desk",
+      badge: "Middle East Hub",
+      address:
+        "Dubai Aviation & MRO Liaison Office, Dubai, United Arab Emirates (48-hour rapid regional mobilization)",
+      focus: "Middle East operator support, lessor liaison & AOG response.",
+    },
+    northAmerica: {
+      title: "USA & Canada Engineering Desks",
+      badge: "North America",
+      address:
+        "Technical Engineering & FAA Repair Development Liaison, United States & Canada",
+      focus:
+        "FAA/DER repair engineering, material sourcing, PMA/DER evaluation & shop visit oversight.",
+    },
+  },
+};
+
+export const HERO_METRICS = [
+  {
+    value: "74%",
+    numericTarget: 74,
+    suffix: "%",
+    label: "Of India's fleet is leased",
+    detail:
+      "High lease penetration requires disciplined redelivery & technical oversight.",
+  },
+  {
+    value: "$5.7B",
+    numericTarget: 5.7,
+    prefix: "$",
+    suffix: "B",
+    decimals: 1,
+    label: "India MRO demand by 2030",
+    detail:
+      "Rapid fleet expansion driving localized engine shop & consultancy demand.",
+  },
+  {
+    value: "30 to 40%",
+    numericTarget: 40,
+    prefix: "30 to ",
+    suffix: "%",
+    label: "Savings with PMA/DER parts",
+    detail:
+      "Certified repair-versus-replace strategies lower shop visit spend.",
+  },
+  {
+    value: "24/7",
+    numericTarget: 24,
+    suffix: "/7",
+    label: "AOG assistance",
+    detail:
+      "Rapid borescope, troubleshooting & engine transition support across hubs.",
+  },
+];
+
+export const SERVICES: ServiceDetail[] = [
+  {
+    id: "on-wing-aog",
+    slug: "on-wing-aog",
+    href: "/services/on-wing-aog/",
+    title: "On-wing and AOG services",
+    shortTitle: "On-wing and AOG",
+    category: "LINE & FIELD OPERATIONS",
+    image: "/images/onwing-borescope-3d.jpg",
+    imageAlt: "3D aerospace view of wing-mounted turbofan engine borescope inspection",
+    summary:
+      "Borescope inspections, on-wing repairs, LRU troubleshooting and engine removal and replacement support.",
+    description:
+      "When an aircraft is grounded or approaching a scheduled check, every hour counts. Our field engineers mobilize rapidly across Indian, Middle Eastern, and international stations to diagnose engine anomalies, perform high-definition video borescope inspections (BSI), execute approved on-wing repairs, and supervise QEC builds and engine removal/installation events.",
+    highlights: [
+      "24/7 AOG rapid mobilization from Hyderabad, Dubai, USA & Canada",
+      "Full-engine video borescope inspections (LPC, HPC, Combustor, HPT, LPT)",
+      "On-wing blade blending, seal replacement & LRU fault isolation",
+      "Engine removal, QEC configuration & installation oversight",
+    ],
+    deliverables: [
+      "Same-day borescope photo/video report with AMM defect limits assessment",
+      "AOG root-cause troubleshooting log & return-to-service recommendation",
+      "Pre-borescope and post-event preservation verification",
+    ],
+    metrics: [
+      { label: "Dispatch Readiness", value: "24/7/365" },
+      { label: "Regional Response", value: "< 48 hrs" },
+      { label: "BSI Coverage", value: "All Stages" },
+    ],
+    workflowSteps: [
+      {
+        step: "01",
+        title: "Immediate Triage & Mobilization",
+        detail:
+          "24/7 hotline dispatch assigns a type-rated field specialist with calibrated video borescope equipment.",
+      },
+      {
+        step: "02",
+        title: "Full-Stage Borescope & Fault Isolation",
+        detail:
+          "Detailed imaging across fan, compressor, combustor, and turbine stages mapped directly to AMM serviceability limits.",
+      },
+      {
+        step: "03",
+        title: "On-Wing Rectification or Removal",
+        detail:
+          "Execution of approved on-wing blending, LRU swaps, or full QEC engine change oversight to return aircraft to service.",
+      },
+    ],
+  },
+  {
+    id: "asset-management",
+    slug: "asset-management",
+    href: "/services/asset-management/",
+    title: "Asset management and engine health monitoring",
+    shortTitle: "Asset management",
+    category: "LIFECYCLE & DATA INTELLIGENCE",
+    image: "/images/engine-cutaway-3d.jpg",
+    imageAlt: "3D cutaway view of high-bypass turbofan internal modules",
+    summary:
+      "Records digitization, shop visit cost forecasting, LLP life tracking and compliance audits.",
+    description:
+      "Protecting high-value engine assets requires complete visibility into operational trends, life-limited part (LLP) stacks, and regulatory status. We digitize legacy paper binders into indexed back-to-birth packages, track EGT margin and ECM parameters, and model multi-year shop visit budgets for airlines and lessors.",
+    highlights: [
+      "Engine Condition Monitoring (ECM) & EGT margin trend analysis",
+      "Complete back-to-birth LLP traceability & cycle-limit optimization",
+      "Digital records vaulting, gap resolution & AD/SB compliance audits",
+      "Multi-year shop visit cost forecasting & maintenance reserve modeling",
+    ],
+    deliverables: [
+      "Audited LLP status sheet & mini-pack / dirty-fingerprints verification",
+      "Shop visit forecast & EGT deterioration projection report",
+      "FAA / EASA / DGCA AD & SB compliance matrix",
+    ],
+    metrics: [
+      { label: "Traceability", value: "Back-to-Birth" },
+      { label: "Compliance Scope", value: "FAA / EASA / DGCA" },
+      { label: "Data Audit", value: "100% Digital" },
+    ],
+    workflowSteps: [
+      {
+        step: "01",
+        title: "Records Ingestion & Digitization",
+        detail:
+          "Convert historical binders, FAA 8130-3 / EASA Form 1 tags, and operator logs into a structured digital vault.",
+      },
+      {
+        step: "02",
+        title: "LLP & AD/SB Traceability Audit",
+        detail:
+          "Reconcile serial-level cycle consumption back to OEM birth and flag open Airworthiness Directives or Service Bulletins.",
+      },
+      {
+        step: "03",
+        title: "ECM & Budget Forecasting",
+        detail:
+          "Monitor on-wing EGT margin and N1/N2 vibration trends to time removals accurately and build multi-year reserve forecasts.",
+      },
+    ],
+  },
+  {
+    id: "lease-return",
+    slug: "lease-return",
+    href: "/services/lease-return/",
+    title: "Lease return and engine trading",
+    shortTitle: "Lease return",
+    category: "TRANSITIONS & VALUATION",
+    image: "/images/lease-redelivery-3d.jpg",
+    imageAlt: "Commercial turbofan engine mounted on transport stand ready for redelivery",
+    summary:
+      "Lessor liaison, redelivery oversight, pre-purchase inspections and life-remaining valuation.",
+    description:
+      "With 74% of India's commercial fleet leased, smooth engine redelivery determines whether an operator avoids costly lease-end penalties. GNAT Aviation represents airlines, lessors, and financial buyers through pre-redelivery planning, technical lessor negotiation, physical/records verification, pre-purchase inspections (PPI), and green-time life-remaining valuations.",
+    highlights: [
+      "End-of-lease technical liaison & redelivery condition negotiation",
+      "Pre-purchase inspection (PPI) physical & records due diligence",
+      "Green-time engine & module life-remaining valuation",
+      "End-of-lease shop visit scope alignment & ferry/stand logistics",
+    ],
+    deliverables: [
+      "Redelivery compliance checklist & discrepancy mitigation plan",
+      "Technical acceptance / handover sign-off dossier",
+      "Half-life vs. full-life valuation & stub-life optimization brief",
+    ],
+    metrics: [
+      { label: "India Leased Fleet", value: "74%" },
+      { label: "Redelivery Protocol", value: "4 Pillars" },
+      { label: "TAT Focus", value: "Zero Surprise" },
+    ],
+    workflowSteps: [
+      {
+        step: "01",
+        title: "T-120 Days Pre-Redelivery Baseline",
+        detail:
+          "Review lease return conditions, perform preliminary BSI, and identify records discrepancies well ahead of aircraft grounding.",
+      },
+      {
+        step: "02",
+        title: "Lessor Liaison & Workscope Alignment",
+        detail:
+          "Represent operator or lessor interests during workscope negotiations to prevent unnecessary teardown costs.",
+      },
+      {
+        step: "03",
+        title: "Physical Handover & Technical Acceptance",
+        detail:
+          "Oversee preservation, stand/shipping readiness, discrepancy closure, and final handover sign-off.",
+      },
+    ],
+  },
+  {
+    id: "lifecycle-repair",
+    slug: "lifecycle-repair",
+    href: "/services/lifecycle-repair/",
+    title: "Material, repair strategy and lifecycle management",
+    shortTitle: "Lifecycle management",
+    category: "REPAIR ENGINEERING & COST CONTROL",
+    image: "/images/turbine-blade-3d.jpg",
+    imageAlt: "Precision single-crystal turbine blades and rotor assembly",
+    summary:
+      "Repair versus replace studies, PMA/DER evaluation, TAT monitoring and invoice auditing.",
+    description:
+      "Uncontrolled shop visits and automatic OEM part replacement erode fleet economics. Our engineering teams in India and the United States evaluate DER repairs and FAA-PMA alternatives across fan blades, compressors, combustors, turbines, and fuel nozzles—delivering 30 to 40% material savings while preserving full regulatory airworthiness and shop turnaround discipline.",
+    highlights: [
+      "Repair-versus-replace engineering & scrap-rate reduction studies",
+      "FAA-PMA & DER repair development evaluation across hot/cold sections",
+      "Independent MRO work-scope scrubbing, gate tracking & TAT control",
+      "Line-by-line final shop visit invoice auditing & warranty recovery",
+    ],
+    deliverables: [
+      "Customized Engine Work-Scope Optimization Brief",
+      "PMA/DER eligibility & lessor-approval compatibility matrix",
+      "Final shop visit invoice audit & cost-avoidance summary",
+    ],
+    metrics: [
+      { label: "Target Part Savings", value: "30 to 40%" },
+      { label: "Repair Standards", value: "FAA / EASA" },
+      { label: "Billing Review", value: "Line-by-Line" },
+    ],
+    workflowSteps: [
+      {
+        step: "01",
+        title: "Workscope Scrub & Induction Planning",
+        detail:
+          "Challenge baseline MRO workscopes against operational data to tailor module-level intervention precisely.",
+      },
+      {
+        step: "02",
+        title: "PMA/DER & USM Material Engineering",
+        detail:
+          "Substitute high-scrap new OEM replacements with approved DER repair schemes and certified serviceable material.",
+      },
+      {
+        step: "03",
+        title: "Gate Surveillance & Final Invoice Audit",
+        detail:
+          "Monitor shop turnaround gates weekly and audit every labor hour, sub-tier charge, and material markup before payment.",
+      },
+    ],
+  },
+  {
+    id: "mro-charter",
+    slug: "mro-charter",
+    href: "/services/mro-charter/",
+    title: "MRO partner coordination and executive charter support",
+    shortTitle: "MRO & Charter",
+    category: "GLOBAL NETWORK & AVIATION SOLUTIONS",
+    image: "/images/charter-mro-hangar.jpg",
+    imageAlt: "Commercial narrowbody and executive jet in sunlit MRO hangar",
+    summary:
+      "Global MRO slot coordination, European & Asian shop liaison, plus bespoke private jet and helicopter charter logistics.",
+    description:
+      "Beyond engine asset engineering, GNAT Aviation connects airlines, parts suppliers, and certified engine MRO facilities across India, Europe, and North America for slot placement and technology upgrade programs. For corporate and executive aviation clients, our charter desk also coordinates private jet, helicopter, and bespoke aviation travel solutions.",
+    highlights: [
+      "Certified MRO slot sourcing across India, Europe & Middle East",
+      "On-site shop representative surveillance & gate-review attendance",
+      "Teardown oversight & serviceable material (USM) harvest management",
+      "Executive jet, helicopter & special-mission air charter coordination",
+    ],
+    deliverables: [
+      "MRO capability & slot turnaround benchmark report",
+      "Weekly shop floor progress & critical-path escalation tracker",
+      "Turnkey corporate charter flight itinerary & ground handling plan",
+    ],
+    metrics: [
+      { label: "Global Hubs", value: "4 Countries" },
+      { label: "MRO Network", value: "India / EU / US" },
+      { label: "Charter Desk", value: "Bespoke 24/7" },
+    ],
+    workflowSteps: [
+      {
+        step: "01",
+        title: "Global MRO Slot & Capability Matching",
+        detail:
+          "Source verified test-cell and overhaul slots across partner shops in Europe, the Middle East, Asia, and North America.",
+      },
+      {
+        step: "02",
+        title: "On-Site Representation & Teardown",
+        detail:
+          "Deploy shop representatives for critical module builds, QEC conversions, and high-yield USM teardowns.",
+      },
+      {
+        step: "03",
+        title: "Executive Charter & Mission Logistics",
+        detail:
+          "Arrange vetted private jets, helicopters, and ground handling for corporate leadership and specialized aviation operations.",
+      },
+    ],
+  },
+];
+
+export const ENGINE_FAMILIES: EngineFamily[] = [
+  {
+    id: "narrowbody",
+    segment: "NARROWBODY",
+    name: "CFM56, LEAP, V2500",
+    models: ["CFM56-5B / -7B", "CFM LEAP-1A / -1B", "IAE V2500-A5"],
+    aircraft: "Airbus A320ceo / A320neo & Boeing 737NG / 737 MAX families",
+    thrustRange: "22,000 – 33,000 lbf",
+    oems: "CFM International (GE / Safran) & International Aero Engines",
+    summary:
+      "High-utilization single-aisle powerplants powering the majority of India's commercial domestic and regional international fleets. Full lifecycle support from on-wing BSI to redelivery and PMA/DER shop visit optimization.",
+    capabilities: [
+      "High-frequency borescope inspections & on-wing hot-section monitoring",
+      "LEAP & V2500 shop visit workscope optimization & lease-end planning",
+      "CFM56 green-time trading, module swap & USM/DER cost reduction",
+    ],
+    criticalComponents: [
+      "Composite & titanium fan blades",
+      "HPC airfoils & bleed valves",
+      "TAPS / annular combustors & fuel nozzles",
+      "HPT Stage 1 & 2 blades & shrouds",
+    ],
+    defaultZone: "fan",
+  },
+  {
+    id: "widebody",
+    segment: "WIDEBODY",
+    name: "GE90, GEnx, Trent 700/900, CF6",
+    models: [
+      "GE90-115B / -94B",
+      "GEnx-1B / -2B",
+      "Trent 700 / 900",
+      "GE CF6-80C2",
+    ],
+    aircraft:
+      "Boeing 777, Boeing 787 Dreamliner, Airbus A330 & A380 families",
+    thrustRange: "60,000 – 115,000+ lbf",
+    oems: "GE Aerospace & Rolls-Royce",
+    summary:
+      "Long-haul high-bypass twin- and quad-aisle engines where single shop visits exceed multi-million-dollar thresholds. We protect asset value through rigorous workscope audits, LLP stacking, and lessor liaison.",
+    capabilities: [
+      "Multi-million-dollar shop visit scope validation & invoice auditing",
+      "ETOPS reliability trend monitoring & EGT margin preservation",
+      "Widebody lease transition records verification & borescope audits",
+    ],
+    criticalComponents: [
+      "Composite wide-chord fan blades & containment cases",
+      "High-pressure turbine disks & single-crystal blades",
+      "FADEC & fuel metering units",
+      "Core compressor modules & exhaust cones",
+    ],
+    defaultZone: "turbine",
+  },
+  {
+    id: "regional-business",
+    segment: "SMALL AND REGIONAL",
+    name: "PW100, CFE738, PT6",
+    models: ["P&WC PW127M / PW150A", "CFE738-1-1B", "P&WC PT6A / PT6T"],
+    aircraft:
+      "ATR 42/72, Bombardier CRJ, Dash 8, Falcon 2000 & General Aviation",
+    thrustRange: "500 – 5,000+ shp / 5,900 lbf",
+    oems: "Pratt & Whitney Canada & CFE Company (GE / Honeywell)",
+    summary:
+      "Regional turboprops and business aviation powerplants connecting tier-2/tier-3 Indian airports and corporate flight departments. Dedicated hot-section inspection (HSI), overhaul oversight, and repair development.",
+    capabilities: [
+      "Hot Section Inspection (HSI) & power-section borescope oversight",
+      "Propeller reduction gearbox (RGB) & turbomachinery monitoring",
+      "Corporate aircraft pre-buy engine evaluation & charter readiness",
+    ],
+    criticalComponents: [
+      "Centrifugal & axial compressor impellers",
+      "Reverse-flow combustor liners & fuel manifolds",
+      "Power turbine rotors & reduction gearboxes",
+      "PT6 gas generator & power section modules",
+    ],
+    defaultZone: "combustor",
+  },
+];
+
+export const WHY_GNAT = [
+  {
+    number: "01",
+    title: "Local expertise",
+    description:
+      "Responsive technical support from aero engine engineers based in Hyderabad, backed by hubs in Dubai, the USA, and Canada.",
+    metric: "< 48 Hr Regional Mobilization",
+  },
+  {
+    number: "02",
+    title: "Lessor-focused oversight",
+    description:
+      "Technical liaison that protects asset value, lease return conditions, and maintenance reserves through every lease event.",
+    metric: "74% Leased Fleet Alignment",
+  },
+  {
+    number: "03",
+    title: "Cost savings by design",
+    description:
+      "Work-scope strategy, PMA/DER material planning, and line-by-line invoice auditing that lower shop visit spend by 30–40%.",
+    metric: "30–40% Material Reduction",
+  },
+  {
+    number: "04",
+    title: "Complete traceability",
+    description:
+      "Back-to-birth LLP records digitization and full FAA, EASA, and DGCA AD/SB compliance verification.",
+    metric: "100% Back-to-Birth Audit",
+  },
+];
+
+export const LEASE_RETURN_PILLARS = [
+  {
+    step: "STEP 1",
+    title: "Physical status",
+    summary: "BSI and visual verification.",
+    tag: "Asset assurance",
+    detail:
+      "Full video borescope across cold and hot sections, external QEC inspection, oil/chip detector checks, and MPA run verification.",
+  },
+  {
+    step: "STEP 2",
+    title: "Record integrity",
+    summary: "Back-to-birth LLP and AD traceability.",
+    tag: "Compliance verification",
+    detail:
+      "Audit of historical shop visit release tags (FAA 8130-3 / EASA Form 1), dirty-fingerprint LLP traces, and current AD/SB status.",
+  },
+  {
+    step: "STEP 3",
+    title: "Work scope",
+    summary: "Technical liaison with lessors.",
+    tag: "Cost mitigation",
+    detail:
+      "Negotiate mutually agreed redelivery workscopes, align PMA/DER utilization, and prevent unnecessary module teardowns.",
+  },
+  {
+    step: "STEP 4",
+    title: "Redelivery",
+    summary: "Physical handover oversight.",
+    tag: "TAT efficiency",
+    detail:
+      "Preservation checks, engine stand/shipping certification, discrepancy closure, and clean technical acceptance sign-off.",
+  },
+];
+
+export const INSIGHTS: InsightArticle[] = [
+  {
+    id: "cfm56-redelivery-case-study",
+    category: "PROJECT",
+    date: "November 2026",
+    readTime: "4 min read",
+    title:
+      "CFM56-5B End-of-Lease Redelivery & Workscope Optimization in Hyderabad",
+    excerpt:
+      "How structured pre-redelivery borescope audits and back-to-birth LLP reconciliation eliminated 18 days of transition delay for an Indian narrowbody operator.",
+    image: "/images/borescope-engineer.jpg",
+    gradient: "linear-gradient(135deg,#0B2545,#1F5FAD)",
+    keyTakeaways: [
+      "Completed dual-engine video BSI and dirty-fingerprint LLP verification 90 days ahead of lease expiry.",
+      "Resolved 14 historical 8130-3 / EASA Form 1 trace gaps prior to lessor technical audit.",
+      "Reduced estimated redelivery shop-visit contingency by 34% via targeted HPC & HPT blend limits.",
+    ],
+    body: [
+      "Lease transitions in India's high-utilization A320 fleet routinely face schedule slips when engine records or borescope findings surface late in the redelivery window. For this engagement at Rajiv Gandhi International Airport, GNAT Aviation embedded a dedicated engine transition team 90 days before lease expiration.",
+      "Our engineers performed full video borescope inspections alongside a complete digital reconstruction of life-limited part (LLP) back-to-birth history. Early gap identification allowed us to procure certified release documentation from prior European MRO events well ahead of physical handover.",
+      "By presenting an unambiguous technical baseline to the lessor's representative, the operator avoided an unscheduled hot-section teardown and completed physical redelivery ahead of contractual deadline.",
+    ],
+  },
+  {
+    id: "india-mro-growth-2030",
+    category: "NEWS",
+    date: "October 2026",
+    readTime: "5 min read",
+    title:
+      "Positioning at GMR Aerospace & Industrial Park for India's $5.7B MRO Decade",
+    excerpt:
+      "With 74% of India's commercial fleet under operating leases, localized engine consultancy and rapid AOG dispatch are reshaping turnaround economics.",
+    image: "/images/charter-mro-hangar.jpg",
+    gradient: "linear-gradient(135deg,#12386B,#2B6CB0)",
+    keyTakeaways: [
+      "India's MRO demand is projected to reach $5.7 billion by 2030 across narrowbody, widebody, and regional fleets.",
+      "Operating from Mammidipally SEZ places GNAT engineers minutes from RGIA aircraft stands and cargo gateways.",
+      "Cross-border coordination with Dubai, USA, and Canada desks enables sub-48-hour regional mobilization.",
+    ],
+    body: [
+      "Industry analyses from The Hindu BusinessLine, Alton Aviation Consultancy, and Crisil Ratings underscore a structural shift in South Asian aviation: rapid fleet induction combined with heavy reliance on global leasing structures.",
+      "Historically, Indian carriers had to fly foreign technical consultants in for routine pre-purchase inspections, borescopes, and lease return oversight—adding travel lead time and currency cost. GNAT Aviation bridges that gap locally from Hyderabad's Mammidipally SEZ.",
+      "Coupled with our international engineering presence in Dubai, the USA, and Canada, our team delivers real-time shop floor surveillance globally while providing on-the-ground responsiveness at India's busiest aviation hubs.",
+    ],
+  },
+  {
+    id: "pma-der-repair-strategy",
+    category: "INSIGHT",
+    date: "September 2026",
+    readTime: "6 min read",
+    title:
+      "Achieving 30–40% Shop Visit Material Savings via FAA-PMA & DER Repair Engineering",
+    excerpt:
+      "A technical framework for evaluating repair-versus-replace decisions on airfoils, combustors, and fuel nozzles without compromising lease return compliance.",
+    image: "/images/turbine-blade-3d.jpg",
+    gradient: "linear-gradient(135deg,#163A6B,#0B2545)",
+    keyTakeaways: [
+      "Material typically represents 60–70% of a mature commercial aero engine shop visit invoice.",
+      "Strategic DER repairs on high-scrap airfoils, fan blades, and combustors yield 30–40% savings over new OEM parts.",
+      "Always verify lease agreement PMA/DER exclusions early so cost savings never create redelivery friction.",
+    ],
+    body: [
+      "As CFM56 and V2500 fleets mature alongside growing LEAP and GEnx inductions, controlling shop visit cost requires disciplined engineering before the engine ever enters the test cell.",
+      "GNAT Aviation's India and US repair-development engineers review every high-value scrap item on the MRO preliminary findings list. Where FAA-PMA or DER repair schemes are structurally and regulatorily sound, we model lifecycle ROI and confirm lease compatibility.",
+      "Combined with line-by-line shop visit invoice auditing, operators regularly capture 30 to 40% reductions in non-LLP material expenditure while maintaining full FAA/EASA airworthiness.",
+    ],
+  },
+];

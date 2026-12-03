@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-source-sans), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+
+  --color-navy-950: #07172d;
+  --color-navy-900: #0b2545;
+  --color-navy-800: #12386b;
+  --color-navy-700: #1f5fad;
+  --color-navy-600: #2b5c9e;
+  --color-gold-500: #f0b000;
+  --color-crimson-500: #e01020;
+  --color-cobalt-500: #0050a0;
+  --color-steel-50: #f5f8fc;
+  --color-steel-100: #e6edf5;
+  --color-steel-200: #d5dfea;
+  --color-steel-300: #b8c7d9;
+  --color-ink-900: #0f1a2b;
+  --color-ink-700: #3f4a5a;
+  --color-ink-500: #4f5b6d;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-source-sans), system-ui, -apple-system, sans-serif;
+    color: #3f4a5a;
+    background-color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-fraunces), Georgia, serif;
+    color: #0f1a2b;
+    letter-spacing: -0.015em;
+  }
+}
+
+.font-display {
+  font-family: var(--font-fraunces), Georgia, serif;
+}
+
+/* Smooth executive aerospace navy gradient with soft atmospheric ambient lighting (no grid checks) */
+.bg-navy-gradient,
+.bg-hero-aerospace {
+  background-color: #081b34;
+  background-image:
+    radial-gradient(ellipse 65% 80% at 82% 35%, rgba(36, 98, 178, 0.38) 0%, rgba(11, 37, 69, 0) 70%),
+    radial-gradient(ellipse 45% 55% at 15% 85%, rgba(240, 176, 0, 0.08) 0%, rgba(11, 37, 69, 0) 65%),
+    linear-gradient(135deg, #07172d 0%, #0b2545 48%, #133b70 100%);
+}
+
+/* Clean studio depth backdrop for interactive 3D models */
+.studio-3d-bg {
+  background-color: #07172d;
+  background-image:
+    radial-gradient(circle at 50% 42%, rgba(31, 95, 173, 0.34) 0%, rgba(7, 23, 45, 0.96) 74%);
+}
+
+.tri-bar {
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    #e01020 0% 33.33%,
+    #f0b000 33.33% 66.66%,
+    #0050a0 66.66% 100%
+  );
+}
+
+.tri-accent {
+  width: 54px;
+  height: 3.5px;
+  margin-bottom: 14px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #e01020 0% 33.33%,
+    #f0b000 33.33% 66.66%,
+    #0050a0 66.66% 100%
+  );
+}
+
+/* Shimmering skeleton animations */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    #e2eaf4 0%,
+    #f4f8fd 48%,
+    #e2eaf4 96%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.25s infinite linear;
+}
+
+.skeleton-shimmer-dark {
+  background: linear-gradient(
+    90deg,
+    rgba(11, 37, 69, 0.92) 0%,
+    rgba(31, 95, 173, 0.52) 48%,
+    rgba(11, 37, 69, 0.92) 96%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.25s infinite linear;
+}
+
+/* Scroll reveal animation classes */
+.reveal-base {
+  opacity: 0;
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-up {
+  transform: translate3d(0, 26px, 0);
+}
+
+.reveal-left {
+  transform: translate3d(-26px, 0, 0);
+}
+
+.reveal-right {
+  transform: translate3d(26px, 0, 0);
+}
+
+.reveal-zoom {
+  transform: scale(0.96) translate3d(0, 14px, 0);
+}
+
+.reveal-visible {
+  opacity: 1 !important;
+  transform: translate3d(0, 0, 0) scale(1) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-base {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
