@@ -593,3 +593,232 @@ export const INSIGHTS: InsightArticle[] = [
     ],
   },
 ];
+
+export type AssociationSector =
+  | "Airlines"
+  | "Lessors & Capital"
+  | "MRO & Technical"
+  | "Defense & Business Aviation";
+
+export interface IndustryAssociation {
+  no: number;
+  organisation: string;
+  nature: string;
+  sector: AssociationSector;
+}
+
+export const GNAT_ASSOCIATIONS: IndustryAssociation[] = [
+  {
+    no: 1,
+    organisation: "AIESL",
+    nature: "Engine repair and cabin refurbishment",
+    sector: "MRO & Technical",
+  },
+  {
+    no: 2,
+    organisation: "Air Cargo Global",
+    nature: "Engine repair review",
+    sector: "Airlines",
+  },
+  {
+    no: 3,
+    organisation: "Air India",
+    nature: "Borescope inspection, aircraft acquisition and teardown",
+    sector: "Airlines",
+  },
+  {
+    no: 4,
+    organisation: "Aircastle",
+    nature: "Engine borescope inspection",
+    sector: "Lessors & Capital",
+  },
+  {
+    no: 5,
+    organisation: "Alterna Capital Partners",
+    nature: "Aircraft pre-purchase inspection",
+    sector: "Lessors & Capital",
+  },
+  {
+    no: 6,
+    organisation: "Belagavi Aviation",
+    nature: "Aircraft pre-purchase inspection and major maintenance",
+    sector: "Defense & Business Aviation",
+  },
+  {
+    no: 7,
+    organisation: "Carlyle Aviation Partners*",
+    nature: "Engine borescope inspection",
+    sector: "Lessors & Capital",
+  },
+  {
+    no: 8,
+    organisation: "Global Engine Maintenance",
+    nature: "Engine MRO establishment",
+    sector: "MRO & Technical",
+  },
+  {
+    no: 9,
+    organisation: "GMR",
+    nature: "Engine borescope inspection",
+    sector: "MRO & Technical",
+  },
+  {
+    no: 10,
+    organisation: "Heritage Aviation",
+    nature: "Borescope inspection and performance review",
+    sector: "Defense & Business Aviation",
+  },
+  {
+    no: 11,
+    organisation: "HondaJet",
+    nature: "Engine performance review",
+    sector: "Defense & Business Aviation",
+  },
+  {
+    no: 12,
+    organisation: "Indiabulls",
+    nature: "Engine overhaul",
+    sector: "Defense & Business Aviation",
+  },
+  {
+    no: 13,
+    organisation: "Indian Air Force",
+    nature: "Engine repair and aircraft cabin refurbishment",
+    sector: "Defense & Business Aviation",
+  },
+  {
+    no: 14,
+    organisation: "IndiGo",
+    nature: "Engine borescope inspection and performance review",
+    sector: "Airlines",
+  },
+  {
+    no: 15,
+    organisation: "Investec",
+    nature: "Engine overhaul and aircraft teardown",
+    sector: "Lessors & Capital",
+  },
+  {
+    no: 16,
+    organisation: "Jaypee Group",
+    nature: "Engine exchange and overhaul",
+    sector: "Defense & Business Aviation",
+  },
+  {
+    no: 17,
+    organisation: "Jet Airways",
+    nature: "Engine overhaul and aircraft teardown",
+    sector: "Airlines",
+  },
+  {
+    no: 18,
+    organisation: "Jetserve",
+    nature: "Engine overhaul",
+    sector: "MRO & Technical",
+  },
+  {
+    no: 19,
+    organisation: "Jordan Airmotive",
+    nature: "Engine overhaul",
+    sector: "MRO & Technical",
+  },
+  {
+    no: 20,
+    organisation: "LMCS",
+    nature: "Engine maintenance, repair and performance review",
+    sector: "MRO & Technical",
+  },
+  {
+    no: 21,
+    organisation: "MAB Aviation",
+    nature: "Aircraft pre-purchase inspection",
+    sector: "Defense & Business Aviation",
+  },
+  {
+    no: 22,
+    organisation: "OSS",
+    nature: "Engine repair, exchange and overhaul",
+    sector: "MRO & Technical",
+  },
+  {
+    no: 23,
+    organisation: "Saurya Airlines",
+    nature: "Engine borescope inspection",
+    sector: "Airlines",
+  },
+  {
+    no: 24,
+    organisation: "SpiceJet",
+    nature: "Aircraft pre-purchase inspection",
+    sector: "Airlines",
+  },
+  {
+    no: 25,
+    organisation: "Trans Maldivian Airways",
+    nature: "Engine maintenance planning review",
+    sector: "Airlines",
+  },
+  {
+    no: 26,
+    organisation: "Viking",
+    nature: "Engine review",
+    sector: "MRO & Technical",
+  },
+  {
+    no: 27,
+    organisation: "Viman Aviation",
+    nature: "Aircraft teardown",
+    sector: "Lessors & Capital",
+  },
+  {
+    no: 28,
+    organisation: "Vistara",
+    nature: "Engine borescope inspection",
+    sector: "Airlines",
+  },
+  {
+    no: 29,
+    organisation: "VKN Aviation",
+    nature: "Aircraft pre-purchase inspection",
+    sector: "Defense & Business Aviation",
+  },
+  {
+    no: 30,
+    organisation: "Wiz Aviation",
+    nature: "Engine performance review",
+    sector: "Defense & Business Aviation",
+  },
+];
+
+export const GRETEL_ASSOCIATIONS: Omit<IndustryAssociation, "sector">[] = [
+  {
+    no: 1,
+    organisation: "Carlyle Aviation Partners",
+    nature: "Aircraft maintenance monitoring for redelivery",
+  },
+  {
+    no: 2,
+    organisation: "Toptech Aviation",
+    nature: "Aircraft maintenance monitoring for redelivery",
+  },
+  {
+    no: 3,
+    organisation: "Red Bird Aviation",
+    nature: "Aircraft seat and nose cover fabrication",
+  },
+  {
+    no: 4,
+    organisation: "FSTC",
+    nature: "Aircraft identification plates and fire laboratory testing",
+  },
+  {
+    no: 5,
+    organisation: "Unnat Nalanda Aviation, Ujjain",
+    nature: "Aircraft identification plates and seat cover fabrication",
+  },
+  {
+    no: 6,
+    organisation: "Thumby Aviation",
+    nature: "Helicopter interior refurbishment",
+  },
+];

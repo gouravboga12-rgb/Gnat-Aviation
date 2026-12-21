@@ -11,6 +11,7 @@ const MAIN_LINKS = [
   { href: "/about/", label: "About Us" },
   { href: "/services/", label: "Services", hasDropdown: true },
   { href: "/engine-coverage/", label: "Engine Coverage" },
+  { href: "/clients/", label: "Clients" },
   { href: "/why-gnat/", label: "Why GNAT" },
   { href: "/insights/", label: "Insights" },
   { href: "/contact/", label: "Contact" },
@@ -54,7 +55,7 @@ export default function Header() {
         {/* Desktop Nav */}
         <nav
           aria-label="Main navigation"
-          className="hidden lg:flex items-center gap-5 xl:gap-6 text-[15px] font-semibold"
+          className="hidden lg:flex items-center gap-4 xl:gap-5 text-[14px] xl:text-[15px] font-semibold"
         >
           {MAIN_LINKS.map((link) => {
             const active = isActive(link.href);

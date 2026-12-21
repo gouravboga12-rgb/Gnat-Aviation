@@ -8,6 +8,7 @@ import {
   Building2,
   Compass,
   Cpu,
+  Layers,
   Mail,
   Phone,
   ShieldCheck,
@@ -49,12 +50,21 @@ const PAGE_DIRECTORY = [
     cta: "Explore Engines",
   },
   {
+    href: "/clients/",
+    eyebrow: "36 INDUSTRY ASSOCIATIONS",
+    title: "Clients & Associations",
+    description:
+      "30 GNAT Aviation & 6 GRETEL project associations across Air India, IndiGo, Vistara, Aircastle, Carlyle, AIESL, GMR, and Indian Air Force.",
+    icon: ShieldCheck,
+    cta: "View Full Directory",
+  },
+  {
     href: "/why-gnat/",
     eyebrow: "COMPETITIVE EDGE",
     title: "Why GNAT",
     description:
       "Local RGIA engineering presence, lessor-focused oversight, 30–40% material savings by design, and full back-to-birth traceability.",
-    icon: ShieldCheck,
+    icon: Compass,
     cta: "Explore Advantages",
   },
   {
@@ -65,6 +75,15 @@ const PAGE_DIRECTORY = [
       "Technical project briefs on CFM56 lease returns, India's $5.7B MRO trajectory, and FAA-PMA/DER shop visit economics.",
     icon: BookOpen,
     cta: "Read Insights",
+  },
+  {
+    href: "/services/lease-return/",
+    eyebrow: "FOUR-PILLAR REDELIVERY",
+    title: "Lease Return",
+    description:
+      "End-of-lease technical liaison, pre-purchase inspections (PPI), green-time valuation, and clean handover oversight.",
+    icon: Layers,
+    cta: "Explore Lease Return",
   },
   {
     href: "/contact/",
@@ -442,7 +461,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {PAGE_DIRECTORY.map((item, idx) => {
               const Icon = item.icon;
               return (
@@ -576,6 +595,66 @@ export default function HomePage() {
                 poster="/images/engine-cutaway-3d.jpg"
               />
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CUSTOMERS & INDUSTRY ASSOCIATIONS SPOTLIGHT (#F5F8FC) */}
+      <section className="bg-[#F5F8FC] py-20 border-t border-[#E6EDF5]">
+        <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
+          <div data-aos="fade-up" className="mb-10 flex flex-wrap items-end justify-between gap-4">
+            <div className="max-w-[740px]">
+              <div className="tri-accent" />
+              <div className="text-[13px] tracking-[3px] font-semibold text-[#2B5C9E] mb-3 uppercase">
+                CUSTOMERS &amp; INDUSTRY ASSOCIATIONS
+              </div>
+              <h2 className="font-display text-3xl sm:text-[38px] leading-tight tracking-tight font-semibold mb-3">
+                36 proven engagements across GNAT Aviation &amp; GRETEL
+              </h2>
+              <p className="text-[16px] leading-relaxed text-[#3F4A5A] m-0">
+                Supporting leading commercial carriers, aircraft lessors, defense operators, and MRO organizations with borescope inspections, pre-purchase audits, overhauls, teardowns, and redelivery monitoring.
+              </p>
+            </div>
+            <Link
+              href="/clients/"
+              className="inline-flex items-center gap-2 bg-[#0B2545] hover:bg-[#12386B] text-white px-6 py-3 rounded-lg font-semibold text-sm transition-colors shadow-sm"
+            >
+              <span>View all 36 associations</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div
+            data-aos="fade-up"
+            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5"
+          >
+            {[
+              { name: "Air India", scope: "BSI & Teardown" },
+              { name: "IndiGo", scope: "BSI & Performance" },
+              { name: "Vistara", scope: "Engine Borescope" },
+              { name: "SpiceJet", scope: "Pre-Purchase Inspection" },
+              { name: "AIESL", scope: "Repair & Cabin" },
+              { name: "GMR", scope: "Engine Borescope" },
+              { name: "Aircastle", scope: "Engine Borescope" },
+              { name: "Carlyle Aviation*", scope: "BSI & Redelivery" },
+              { name: "Investec", scope: "Overhaul & Teardown" },
+              { name: "Indian Air Force", scope: "Repair & Cabin" },
+              { name: "HondaJet", scope: "Performance Review" },
+              { name: "Jordan Airmotive", scope: "Engine Overhaul" },
+            ].map((client) => (
+              <Link
+                key={client.name}
+                href="/clients/"
+                className="bg-white hover:border-[#0B2545] rounded-md p-4 border border-[#D5DFEA] transition-all shadow-xs flex flex-col justify-between"
+              >
+                <div className="font-display text-[16px] font-semibold text-[#0F1A2B]">
+                  {client.name}
+                </div>
+                <div className="text-xs text-[#2B5C9E] font-semibold mt-1.5">
+                  {client.scope}
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>

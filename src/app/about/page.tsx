@@ -59,7 +59,15 @@ export default function AboutPage() {
             <p className="text-[17px] leading-relaxed mb-6">
               Operating across commercial narrowbody/widebody fleets and regional/executive aircraft, our engineering teams bridge technical rigor with commercial asset protection. From 24/7 on-wing borescope inspections to FAA/EASA repair development and complex end-of-lease redeliveries, we eliminate surprises at every engine event.
             </p>
-            <div className="grid grid-cols-2 gap-4 pt-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+              <div className="p-4 rounded bg-[#F5F8FC] border border-[#D5DFEA]">
+                <div className="font-display text-2xl font-semibold text-[#0B2545]">
+                  36
+                </div>
+                <div className="text-sm text-[#4F5B6D] mt-1">
+                  GNAT &amp; GRETEL industry associations
+                </div>
+              </div>
               <div className="p-4 rounded bg-[#F5F8FC] border border-[#D5DFEA]">
                 <div className="font-display text-2xl font-semibold text-[#0B2545]">
                   4 Countries
@@ -284,12 +292,12 @@ export default function AboutPage() {
       </section>
 
       <ContinueExploring
-        heading="Explore Our Aero Engine Services"
-        description="Discover dedicated service divisions covering 24/7 on-wing support, asset management, lease redelivery, PMA/DER repair strategy, and MRO/charter coordination."
-        primaryLabel="View services"
-        primaryHref="/services/"
-        secondaryLabel="Why choose GNAT"
-        secondaryHref="/why-gnat/"
+        heading="Explore Our 36 Customers & Industry Associations"
+        description="Review project associations across Air India, IndiGo, Vistara, SpiceJet, Indian Air Force, Aircastle, Carlyle Aviation Partners, and GRETEL."
+        primaryLabel="View clients & associations"
+        primaryHref="/clients/"
+        secondaryLabel="View services"
+        secondaryHref="/services/"
       />
 
       <CTASection />

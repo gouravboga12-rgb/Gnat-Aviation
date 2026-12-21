@@ -78,6 +78,12 @@ export default function Footer() {
                 Engine coverage
               </Link>
               <Link
+                href="/clients/"
+                className="hover:text-white transition-colors"
+              >
+                Clients &amp; associations
+              </Link>
+              <Link
                 href="/insights/"
                 className="hover:text-white transition-colors"
               >
