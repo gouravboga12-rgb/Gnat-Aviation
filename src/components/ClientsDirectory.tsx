@@ -62,7 +62,10 @@ export default function ClientsDirectory() {
           </div>
 
           {/* Interactive Filters & Search */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
+          <div
+            data-aos="fade-up"
+            className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8"
+          >
             <div className="flex flex-wrap gap-2">
               {SECTORS.map((s) => {
                 const active = sector === s;
@@ -98,7 +101,10 @@ export default function ClientsDirectory() {
 
           {/* Visual Partner Logo Wall */}
           {filteredGnat.length > 0 && (
-            <div className="mb-10 bg-[#F5F8FC] rounded-xl border border-[#D5DFEA] p-5 sm:p-7">
+            <div
+              data-aos="fade-up"
+              className="mb-10 bg-[#F5F8FC] rounded-xl border border-[#D5DFEA] p-5 sm:p-7"
+            >
               <div className="flex items-center justify-between gap-2 mb-4">
                 <span className="text-xs font-semibold tracking-[2px] text-[#2B5C9E] uppercase">
                   Partner &amp; Client Logo Showcase
@@ -109,9 +115,11 @@ export default function ClientsDirectory() {
                 </span>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-6 gap-3.5">
-                {filteredGnat.map((item) => (
+                {filteredGnat.map((item, idx) => (
                   <div
                     key={`wall-${item.no}`}
+                    data-aos="zoom-in-up"
+                    data-aos-delay={(idx % 6) * 45}
                     className="bg-white rounded-lg border border-[#D5DFEA] p-3 flex flex-col items-center justify-between gap-2 hover:border-[#0B2545] hover:shadow-sm transition-all"
                   >
                     <PartnerLogoTile
@@ -130,7 +138,10 @@ export default function ClientsDirectory() {
           )}
 
           {/* Desktop & Tablet Structured Directory Table */}
-          <div className="hidden md:block rounded-xl border border-[#D5DFEA] overflow-hidden shadow-sm">
+          <div
+            data-aos="fade-up"
+            className="hidden md:block rounded-xl border border-[#D5DFEA] overflow-hidden shadow-sm"
+          >
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-[#0B2545] text-white text-sm">
@@ -189,9 +200,11 @@ export default function ClientsDirectory() {
 
           {/* Mobile Card View (Zero Horizontal Scroll) */}
           <div className="md:hidden space-y-3">
-            {filteredGnat.map((row) => (
+            {filteredGnat.map((row, idx) => (
               <div
                 key={row.no}
+                data-aos="fade-up"
+                data-aos-delay={(idx % 4) * 50}
                 className="rounded-lg border border-[#D5DFEA] border-l-4 border-l-[#0B2545] bg-[#F5F8FC] p-4 flex items-start gap-3.5"
               >
                 <PartnerLogoTile
