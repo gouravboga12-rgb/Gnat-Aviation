@@ -17,9 +17,10 @@ import {
 import { DynamicTurbofanEngine3D } from "@/components/Dynamic3D";
 import LazyVideo from "@/components/LazyVideo";
 import AnimatedCounter from "@/components/AnimatedCounter";
+import PartnerLogoTile from "@/components/PartnerLogoTile";
 import SkeletonImage from "@/components/SkeletonMedia";
 import CTASection from "@/components/CTASection";
-import { HERO_METRICS, SERVICES, SITE_INFO } from "@/data/aviationData";
+import { GNAT_ASSOCIATIONS, HERO_METRICS, SERVICES, SITE_INFO } from "@/data/aviationData";
 
 const PAGE_DIRECTORY = [
   {
@@ -629,29 +630,37 @@ export default function HomePage() {
             className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5"
           >
             {[
-              { name: "Air India", scope: "BSI & Teardown" },
-              { name: "IndiGo", scope: "BSI & Performance" },
-              { name: "Vistara", scope: "Engine Borescope" },
-              { name: "SpiceJet", scope: "Pre-Purchase Inspection" },
-              { name: "AIESL", scope: "Repair & Cabin" },
-              { name: "GMR", scope: "Engine Borescope" },
-              { name: "Aircastle", scope: "Engine Borescope" },
-              { name: "Carlyle Aviation*", scope: "BSI & Redelivery" },
-              { name: "Investec", scope: "Overhaul & Teardown" },
-              { name: "Indian Air Force", scope: "Repair & Cabin" },
-              { name: "HondaJet", scope: "Performance Review" },
-              { name: "Jordan Airmotive", scope: "Engine Overhaul" },
+              GNAT_ASSOCIATIONS[2],  // Air India
+              GNAT_ASSOCIATIONS[13], // IndiGo
+              GNAT_ASSOCIATIONS[27], // Vistara
+              GNAT_ASSOCIATIONS[23], // SpiceJet
+              GNAT_ASSOCIATIONS[0],  // AIESL
+              GNAT_ASSOCIATIONS[8],  // GMR
+              GNAT_ASSOCIATIONS[3],  // Aircastle
+              GNAT_ASSOCIATIONS[6],  // Carlyle Aviation Partners*
+              GNAT_ASSOCIATIONS[14], // Investec
+              GNAT_ASSOCIATIONS[12], // Indian Air Force
+              GNAT_ASSOCIATIONS[10], // HondaJet
+              GNAT_ASSOCIATIONS[18], // Jordan Airmotive
             ].map((client) => (
               <Link
-                key={client.name}
+                key={client.no}
                 href="/clients/"
-                className="bg-white hover:border-[#0B2545] rounded-md p-4 border border-[#D5DFEA] transition-all shadow-xs flex flex-col justify-between"
+                className="bg-white hover:border-[#0B2545] rounded-lg p-3.5 border border-[#D5DFEA] transition-all shadow-xs flex flex-col items-center text-center justify-between gap-2.5"
               >
-                <div className="font-display text-[16px] font-semibold text-[#0F1A2B]">
-                  {client.name}
-                </div>
-                <div className="text-xs text-[#2B5C9E] font-semibold mt-1.5">
-                  {client.scope}
+                <PartnerLogoTile
+                  name={client.organisation}
+                  logo={client.logo}
+                  initials={client.initials}
+                  size="md"
+                />
+                <div>
+                  <div className="font-display text-[15px] font-semibold text-[#0F1A2B] leading-tight">
+                    {client.organisation}
+                  </div>
+                  <div className="text-[11px] text-[#2B5C9E] font-semibold mt-1">
+                    {client.sector}
+                  </div>
                 </div>
               </Link>
             ))}
