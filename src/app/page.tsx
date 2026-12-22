@@ -6,7 +6,6 @@ import {
   ArrowRight,
   Building2,
   Camera,
-  CheckCircle2,
   Compass,
   FolderKanban,
   Handshake,
@@ -19,11 +18,73 @@ import LazyVideo from "@/components/LazyVideo";
 import SectorMarqueeShowcase from "@/components/SectorMarqueeShowcase";
 import SkeletonImage from "@/components/SkeletonMedia";
 import CTASection from "@/components/CTASection";
-import {
-  CAPABILITIES_CATALOG,
-  GALLERY_ITEMS,
-  SITE_INFO,
-} from "@/data/aviationData";
+import { GALLERY_ITEMS, SITE_INFO } from "@/data/aviationData";
+
+const HOME_SOLUTION_ROWS = [
+  {
+    number: "01",
+    title: "Aircraft Technical Solutions",
+    description:
+      "Aircraft inspections, technical assessments, acquisition support, maintenance oversight and technical documentation.",
+    image: "/images/charter-mro-hangar.jpg",
+    alt: "Aircraft technical inspection and maintenance oversight in MRO hangar",
+    href: "/services/#aircraft-technical-services",
+  },
+  {
+    number: "02",
+    title: "Aero Engine Solutions",
+    description:
+      "Engine condition assessments, borescope inspections, troubleshooting, maintenance and lifecycle support.",
+    image: "/images/borescope-inspection.jpg",
+    alt: "Aero engine borescope inspection and maintenance assessment",
+    href: "/services/#aero-engine-technical-services",
+  },
+  {
+    number: "03",
+    title: "Aircraft & Engine Parts Trading",
+    description:
+      "Global sourcing, trading and supply of aircraft components, engine parts, serviceable materials and surplus aviation inventory.",
+    image: "/images/aviation-parts-trading.jpg",
+    alt: "Certified aircraft and engine spare parts trading inventory",
+    href: "/parts-trading/",
+  },
+  {
+    number: "04",
+    title: "Aviation Asset Management",
+    description:
+      "Aircraft and engine acquisition, lease transitions, asset evaluation, teardown, recovery and remarketing.",
+    image: "/images/aircraft-teardown-project.jpg",
+    alt: "Commercial aircraft teardown and asset recovery inside hangar",
+    href: "/services/#aircraft-engine-asset-management",
+  },
+  {
+    number: "05",
+    title: "MRO Solutions",
+    description:
+      "Maintenance management, shop visit oversight, repair coordination and maintenance cost optimisation.",
+    image: "/images/borescope-engineer.jpg",
+    alt: "MRO shop visit oversight and maintenance surveillance",
+    href: "/services/#mro-management-support",
+  },
+  {
+    number: "06",
+    title: "Business Aviation Solutions",
+    description:
+      "Corporate aircraft acquisition, technical support, refurbishment and specialised aviation requirements.",
+    image: "/images/hero-aviation-bg.jpg",
+    alt: "Business and corporate aviation fleet inside modern hangar",
+    href: "/services/#business-general-aviation",
+  },
+  {
+    number: "07",
+    title: "Engineering & Project Solutions",
+    description:
+      "Aviation project development, engineering coordination, infrastructure establishment and capability development.",
+    image: "/images/precision-tooling-gse.jpg",
+    alt: "Aerospace tooling design, infrastructure, and engineering coordination",
+    href: "/services/#aviation-engineering-project-management",
+  },
+];
 
 const PAGE_DIRECTORY = [
   {
@@ -372,97 +433,70 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 10 SERVICES & CAPABILITIES OVERVIEW (#F5F8FC) */}
-      <section className="bg-[#F5F8FC] py-20 border-t border-[#E6EDF5]">
-        <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
-          <div data-aos="fade-up" className="mb-12">
-            <div className="tri-accent" />
-            <div className="text-[13px] tracking-[3px] font-semibold text-[#2B5C9E] mb-3 uppercase">
-              SERVICES &amp; CAPABILITIES
-            </div>
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div className="max-w-[760px]">
-                <h2 className="font-display text-3xl sm:text-[40px] leading-tight tracking-tight font-semibold mb-3">
-                  Integrated aviation engineering from aircraft to tooling
-                </h2>
-                <p className="text-[16px] leading-relaxed text-[#3F4A5A] m-0">
-                  Ten structured service pillars spanning technical inspections, parts trading, asset recovery, MRO oversight, infrastructure development, and precision tooling.
-                </p>
-              </div>
-              <Link
-                href="/services/"
-                className="inline-flex items-center gap-2 bg-[#0B2545] hover:bg-[#12386B] text-white px-5 py-3 rounded-lg font-semibold text-sm transition-colors shadow-sm"
-              >
-                <span>View all capabilities</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {CAPABILITIES_CATALOG.slice(0, 9).map((cap, idx) => (
-              <Link
-                key={cap.id}
-                href={cap.detailHref || `/services/#${cap.id}`}
-                data-aos="fade-up"
-                data-aos-delay={(idx % 3) * 65}
-                className="group bg-white border border-[#D5DFEA] border-t-4 border-t-[#0B2545] rounded-lg overflow-hidden flex flex-col shadow-xs hover:shadow-md transition-all"
-              >
-                <SkeletonImage
-                  src={cap.image}
-                  alt={cap.imageAlt}
-                  wrapperClassName="w-full h-[175px]"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="p-6 flex flex-col flex-1">
-                  <div className="text-[11px] font-semibold tracking-[2px] text-[#2B5C9E] uppercase mb-1.5">
-                    CAPABILITY {cap.number}
-                  </div>
-                  <h3 className="font-display text-xl leading-snug font-semibold text-[#0F1A2B] mb-2">
-                    {cap.title}
-                  </h3>
-                  <p className="text-[14px] leading-relaxed text-[#3F4A5A] mb-4 flex-1">
-                    {cap.summary}
-                  </p>
-                  <ul className="space-y-1.5 text-[13px] text-[#3F4A5A] border-t border-[#E6EDF5] pt-3 mb-4 p-0 list-none">
-                    {cap.capabilities.slice(0, 3).map((item) => (
-                      <li key={item} className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#0B2545] shrink-0 mt-0.5" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <span className="inline-flex items-center gap-1.5 font-semibold text-sm text-[#0B2545] group-hover:text-[#1F5FAD]">
-                    <span>View {cap.capabilities.length} capabilities</span>
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-
+      {/* INTEGRATED AVIATION SOLUTIONS DARK SHOWCASE LIST (#07172D - Page 1 Row 6) */}
+      <section className="bg-[#07172D] text-white py-20 border-t border-[#12386B]">
+        <div className="max-w-[1140px] mx-auto px-5 sm:px-8">
           <div
             data-aos="fade-up"
-            className="mt-8 bg-white rounded-xl border border-[#D5DFEA] p-6 sm:p-7 flex flex-wrap items-center justify-between gap-4"
+            className="flex flex-wrap items-end justify-between gap-4 mb-10"
           >
-            <div>
-              <div className="text-xs font-semibold tracking-[2px] text-[#2B5C9E] uppercase mb-1">
-                CAPABILITY 10 • BESPOKE MANDATES
+            <div className="max-w-[720px]">
+              <div className="flex items-center gap-2.5 mb-3">
+                <span className="w-7 h-[2px] bg-[#F0B000]" />
+                <span className="text-xs tracking-[3px] font-semibold text-[#F0B000] uppercase">
+                  CORE AVIATION SOLUTIONS
+                </span>
               </div>
-              <h3 className="font-display text-xl font-semibold text-[#0F1A2B] m-0">
-                Other Services &amp; Customised Aviation Consulting
-              </h3>
-              <p className="text-sm text-[#4F5B6D] mt-1 mb-0">
-                Need specialized technical due diligence, ad-hoc regulatory coordination, or a tailored aviation mandate?
+              <h2 className="font-display text-3xl sm:text-[38px] leading-tight tracking-tight text-white font-semibold mb-2">
+                Integrated Capabilities Across Aircraft, Engines &amp; MRO
+              </h2>
+              <p className="text-[15.5px] leading-relaxed text-[#C5D3E6] m-0">
+                Select any practice area below to view full capabilities, including Tool Design &amp; Manufacturing and Infrastructure Development.
               </p>
             </div>
             <Link
-              href="/contact/?service=Other+Services"
-              className="inline-flex items-center gap-2 bg-[#F0B000] hover:bg-[#dfa400] text-[#0B2545] px-5 py-3 rounded font-semibold text-sm transition-colors"
+              href="/services/"
+              className="inline-flex items-center gap-2 bg-[#F0B000] hover:bg-[#dfa400] text-[#0B2545] px-5 py-3 rounded-lg font-semibold text-sm transition-colors shadow-sm"
             >
-              <span>Discuss a Custom Scope</span>
+              <span>View all 10 capabilities</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
+          </div>
+
+          <div className="rounded-2xl bg-[#0A1E3A]/85 border border-white/12 divide-y divide-white/12 overflow-hidden shadow-xl">
+            {HOME_SOLUTION_ROWS.map((row, idx) => (
+              <Link
+                key={row.number}
+                href={row.href}
+                data-aos="fade-up"
+                data-aos-delay={idx * 45}
+                className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-6 p-4 sm:p-5 hover:bg-white/[0.05] transition-colors"
+              >
+                <div className="flex items-center gap-4 sm:gap-6 min-w-0">
+                  <div className="w-28 sm:w-36 h-20 sm:h-24 rounded-lg overflow-hidden border border-white/15 shrink-0 bg-[#08192F]">
+                    <SkeletonImage
+                      src={row.image}
+                      alt={row.alt}
+                      wrapperClassName="w-full h-full"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      dark
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="font-display text-lg sm:text-xl font-semibold text-white group-hover:text-[#F0B000] transition-colors mb-1 leading-snug">
+                      {row.number}. {row.title}
+                    </h3>
+                    <p className="text-[13.5px] sm:text-[14.5px] leading-relaxed text-[#C5D3E6] m-0">
+                      {row.description}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="hidden sm:flex items-center justify-center w-9 h-9 rounded-full border border-white/15 text-[#F0B000] group-hover:bg-[#F0B000] group-hover:text-[#0B2545] transition-colors shrink-0">
+                  <ArrowRight className="w-4 h-4" />
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
