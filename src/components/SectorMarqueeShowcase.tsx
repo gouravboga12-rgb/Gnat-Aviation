@@ -108,11 +108,11 @@ function MarqueeAssociationCard({
     <Link
       href="/clients/"
       tabIndex={isDuplicate ? -1 : undefined}
-      className="w-[235px] sm:w-[260px] shrink-0 bg-white rounded-lg border border-[#D5DFEA] hover:border-[#0B2545] hover:shadow-sm p-4 flex flex-col justify-between transition-all"
+      className="w-[152px] sm:w-[230px] md:w-[250px] shrink-0 bg-white rounded-lg border border-[#D5DFEA] hover:border-[#0B2545] hover:shadow-sm p-2.5 sm:p-4 flex flex-col justify-between transition-all"
     >
-      <div>
+      <div className="flex flex-col items-center text-center sm:items-stretch sm:text-left">
         {item.logo ? (
-          <div className="w-full h-[76px] rounded-md border border-[#E6EDF5] bg-white px-4 py-2.5 flex items-center justify-center overflow-hidden">
+          <div className="w-28 h-12 sm:w-full sm:h-[68px] rounded-md border border-[#E6EDF5] bg-white px-2.5 py-1.5 sm:px-4 sm:py-2.5 flex items-center justify-center overflow-hidden">
             <img
               src={item.logo}
               alt={`${item.organisation} logo`}
@@ -122,21 +122,21 @@ function MarqueeAssociationCard({
         ) : (
           <div
             aria-label={`${item.organisation} monogram`}
-            className="w-full h-[76px] rounded-md border border-[#C8D6E8] bg-[#EEF3F9] px-4 py-2.5 flex items-center justify-center"
+            className="w-28 h-12 sm:w-full sm:h-[68px] rounded-md border border-[#C8D6E8] bg-[#EEF3F9] px-2.5 py-1.5 sm:px-4 sm:py-2.5 flex items-center justify-center"
           >
-            <div className="inline-flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#F0B000]" />
-              <span className="font-display font-semibold tracking-wider text-[#0B2545] text-sm">
+            <div className="inline-flex items-center gap-1.5 sm:gap-2">
+              <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#F0B000]" />
+              <span className="font-display font-semibold tracking-wider text-[#0B2545] text-xs sm:text-sm">
                 {item.initials}
               </span>
             </div>
           </div>
         )}
 
-        <div className="mt-3 text-[15px] font-semibold text-[#0F1A2B] leading-snug">
+        <div className="mt-2 sm:mt-3 text-[12px] sm:text-[15px] font-semibold text-[#0F1A2B] leading-tight">
           {item.organisation}
         </div>
-        <p className="mt-1 text-[13px] text-[#4F5B6D] leading-snug line-clamp-2 m-0">
+        <p className="mt-1 text-[11px] sm:text-[13px] text-[#4F5B6D] leading-snug line-clamp-2 m-0">
           {item.nature}
         </p>
       </div>
@@ -161,34 +161,34 @@ export default function SectorMarqueeShowcase() {
             key={track.id}
             data-aos="fade-up"
             data-aos-delay={(idx % 3) * 60}
-            className="bg-white rounded-2xl border border-[#D5DFEA] shadow-xs p-5 sm:p-6 overflow-hidden"
+            className="bg-white rounded-2xl border border-[#D5DFEA] shadow-xs p-3.5 sm:p-6 overflow-hidden"
           >
-            <div className="flex items-center justify-between gap-3 mb-4">
-              <h3 className="font-display text-xl sm:text-2xl font-semibold text-[#0F1A2B] m-0">
+            <div className="flex items-center justify-between gap-2 sm:gap-3 mb-3 sm:mb-4">
+              <h3 className="font-display text-[17px] sm:text-2xl font-semibold text-[#0F1A2B] leading-tight m-0">
                 {track.title}
               </h3>
-              <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#F5F8FC] border border-[#D5DFEA] text-xs font-semibold text-[#2B5C9E] shrink-0">
+              <span className="inline-flex items-center px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-[#F5F8FC] border border-[#D5DFEA] text-[11px] sm:text-xs font-semibold text-[#2B5C9E] whitespace-nowrap shrink-0">
                 {track.items.length}{" "}
                 {track.items.length === 1 ? "organisation" : "organisations"}
               </span>
             </div>
 
             <div className="marquee-viewport relative overflow-hidden">
-              <div className="pointer-events-none absolute inset-y-0 left-0 w-8 sm:w-14 bg-gradient-to-r from-white to-transparent z-10" />
-              <div className="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-14 bg-gradient-to-l from-white to-transparent z-10" />
+              <div className="pointer-events-none absolute inset-y-0 left-0 w-3 sm:w-14 bg-gradient-to-r from-white to-transparent z-10" />
+              <div className="pointer-events-none absolute inset-y-0 right-0 w-3 sm:w-14 bg-gradient-to-l from-white to-transparent z-10" />
 
               <div
                 style={trackStyle}
                 className={`flex w-max items-stretch ${trackClass}`}
               >
-                <div className="flex shrink-0 items-stretch gap-4 pr-4">
+                <div className="flex shrink-0 items-stretch gap-2.5 pr-2.5 sm:gap-4 sm:pr-4">
                   {track.items.map((item) => (
                     <MarqueeAssociationCard key={item.id} item={item} />
                   ))}
                 </div>
                 <div
                   aria-hidden="true"
-                  className="marquee-duplicate-set flex shrink-0 items-stretch gap-4 pr-4"
+                  className="marquee-duplicate-set flex shrink-0 items-stretch gap-2.5 pr-2.5 sm:gap-4 sm:pr-4"
                 >
                   {track.items.map((item) => (
                     <MarqueeAssociationCard
