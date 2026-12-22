@@ -151,10 +151,59 @@
   transform: translate3d(0, 0, 0) scale(1) !important;
 }
 
+/* Smooth continuous horizontal marquee for sector association cards */
+@keyframes marqueeRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes marqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track-right {
+  animation: marqueeRight var(--marquee-duration, 40s) linear infinite;
+  will-change: transform;
+}
+
+.marquee-track-left {
+  animation: marqueeLeft var(--marquee-duration, 40s) linear infinite;
+  will-change: transform;
+}
+
+.marquee-viewport:hover .marquee-track-right,
+.marquee-viewport:hover .marquee-track-left,
+.marquee-viewport:focus-within .marquee-track-right,
+.marquee-viewport:focus-within .marquee-track-left {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal-base {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+  }
+
+  .marquee-viewport {
+    overflow-x: auto !important;
+  }
+
+  .marquee-track-right,
+  .marquee-track-left {
+    animation: none !important;
+  }
+
+  .marquee-duplicate-set {
+    display: none !important;
   }
 }

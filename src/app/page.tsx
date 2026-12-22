@@ -17,10 +17,10 @@ import {
 import { DynamicTurbofanEngine3D } from "@/components/Dynamic3D";
 import LazyVideo from "@/components/LazyVideo";
 import AnimatedCounter from "@/components/AnimatedCounter";
-import PartnerLogoTile from "@/components/PartnerLogoTile";
+import SectorMarqueeShowcase from "@/components/SectorMarqueeShowcase";
 import SkeletonImage from "@/components/SkeletonMedia";
 import CTASection from "@/components/CTASection";
-import { GNAT_ASSOCIATIONS, HERO_METRICS, SERVICES, SITE_INFO } from "@/data/aviationData";
+import { HERO_METRICS, SERVICES, SITE_INFO } from "@/data/aviationData";
 
 const PAGE_DIRECTORY = [
   {
@@ -610,61 +610,22 @@ export default function HomePage() {
                 CUSTOMERS &amp; INDUSTRY ASSOCIATIONS
               </div>
               <h2 className="font-display text-3xl sm:text-[38px] leading-tight tracking-tight font-semibold mb-3">
-                36 proven engagements across GNAT Aviation &amp; GRETEL
+                Our work across the aviation industry
               </h2>
               <p className="text-[16px] leading-relaxed text-[#3F4A5A] m-0">
-                Supporting leading commercial carriers, aircraft lessors, defense operators, and MRO organizations with borescope inspections, pre-purchase audits, overhauls, teardowns, and redelivery monitoring.
+                36 documented engagements across GNAT Aviation &amp; GRETEL — supporting global airlines, aircraft lessors, MROs, and defense operators. Hover any row to pause.
               </p>
             </div>
             <Link
               href="/clients/"
               className="inline-flex items-center gap-2 bg-[#0B2545] hover:bg-[#12386B] text-white px-6 py-3 rounded-lg font-semibold text-sm transition-colors shadow-sm"
             >
-              <span>View all 36 associations</span>
+              <span>View full directory</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <div
-            data-aos="fade-up"
-            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5"
-          >
-            {[
-              GNAT_ASSOCIATIONS[2],  // Air India
-              GNAT_ASSOCIATIONS[13], // IndiGo
-              GNAT_ASSOCIATIONS[27], // Vistara
-              GNAT_ASSOCIATIONS[23], // SpiceJet
-              GNAT_ASSOCIATIONS[0],  // AIESL
-              GNAT_ASSOCIATIONS[8],  // GMR
-              GNAT_ASSOCIATIONS[3],  // Aircastle
-              GNAT_ASSOCIATIONS[6],  // Carlyle Aviation Partners*
-              GNAT_ASSOCIATIONS[14], // Investec
-              GNAT_ASSOCIATIONS[12], // Indian Air Force
-              GNAT_ASSOCIATIONS[10], // HondaJet
-              GNAT_ASSOCIATIONS[18], // Jordan Airmotive
-            ].map((client) => (
-              <Link
-                key={client.no}
-                href="/clients/"
-                className="bg-white hover:border-[#0B2545] rounded-lg p-3.5 border border-[#D5DFEA] transition-all shadow-xs flex flex-col items-center text-center justify-between gap-2.5"
-              >
-                <PartnerLogoTile
-                  name={client.organisation}
-                  logo={client.logo}
-                  initials={client.initials}
-                  size="md"
-                />
-                <div>
-                  <div className="font-display text-[15px] font-semibold text-[#0F1A2B] leading-tight">
-                    {client.organisation}
-                  </div>
-                  <div className="text-[11px] text-[#2B5C9E] font-semibold mt-1">
-                    {client.sector}
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
+          <SectorMarqueeShowcase />
         </div>
       </section>
 
