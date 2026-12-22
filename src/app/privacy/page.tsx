@@ -19,25 +19,18 @@ export default function PrivacyPage() {
       <section className="bg-white py-16">
         <div className="max-w-[860px] mx-auto px-5 sm:px-8 space-y-6 text-[16px] leading-relaxed text-[#3F4A5A]">
           <p>
-            GNAT Aviation respects your privacy and handles all commercial, technical, and contact enquiries submitted via email or telephone with strict confidentiality.
+            GNAT Aviation respects your privacy and handles all commercial, technical, and contact enquiries submitted via email with strict confidentiality.
           </p>
           <h2 className="font-display text-2xl font-semibold pt-2">
             1. Information We Collect
           </h2>
           <p>
-            We collect only the contact details and engine or aircraft scope information you voluntarily provide when contacting{" "}
+            We collect only the contact details and engine, parts, or aircraft scope information you voluntarily provide when contacting{" "}
             <a
               href={SITE_INFO.emailHref}
               className="text-[#0B2545] font-semibold underline"
             >
               {SITE_INFO.email}
-            </a>{" "}
-            or calling{" "}
-            <a
-              href={SITE_INFO.phoneHref}
-              className="text-[#0B2545] font-semibold underline"
-            >
-              {SITE_INFO.phone}
             </a>
             .
           </p>

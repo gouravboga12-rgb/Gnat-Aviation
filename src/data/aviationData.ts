@@ -1,3 +1,32 @@
+export interface CapabilityPillar {
+  number: string;
+  id: string;
+  title: string;
+  shortTitle: string;
+  summary: string;
+  image: string;
+  imageAlt: string;
+  introParagraphs?: string[];
+  capabilities: string[];
+  detailHref?: string;
+}
+
+export interface PreviousProject {
+  no: number;
+  projectType: string;
+  description: string;
+  category: "Aircraft" | "Aero Engines" | "Parts & MRO" | "Cabin & Maintenance";
+  image: string;
+}
+
+export interface GalleryItem {
+  id: string;
+  category: "Aircraft Teardown" | "Aircraft & Engine Parts" | "Engine Borescope" | "MRO & Tooling";
+  title: string;
+  caption: string;
+  image: string;
+}
+
 export interface ServiceDetail {
   id: string;
   slug: string;
@@ -44,16 +73,30 @@ export interface InsightArticle {
 
 export const SITE_INFO = {
   name: "GNAT Aviation",
-  tagline: "Aero engine consultancy and lifecycle management in India",
-  phone: "+91 91772 32304",
-  phoneHref: "tel:+919177232304",
+  eyebrow: "Aviation Engineering Solutions",
+  tagline: "Integrated Aviation Engineering & Technical Support Solutions",
+  heroHeadline: "Simplifying Aviation. Delivering Solutions.",
+  heroSubheadline: "Integrated Aviation Technical Solutions",
+  heroSummary:
+    "We bring together technical expertise, industry resources and practical solutions to simplify complex aviation challenges across aircraft, aero engines and asset lifecycles.",
+  philosophy:
+    "Simplifying Aviation Challenges, Through Expertise, Innovation and Collaboration",
   email: "info@gnataviation.com",
   emailHref: "mailto:info@gnataviation.com",
   ceo: "Niranjan Kumar",
-  mission: [
-    "We inspire and educate customers with new technologies and services support.",
-    "Manage & maintain aero engines and aircraft with utmost priority, engineering rigor & dedication.",
+  whoWeAreHeadline: "GNAT AVIATION: Simplifying Aviation. Delivering Solutions.",
+  whoWeAreParagraphs: [
+    "GNAT Aviation is an integrated aviation solutions provider, bringing together engineering expertise, operational experience and commercial capabilities to address the diverse and evolving needs of the global aviation industry.",
+    "Founded in 2015 by experienced aviation professionals, engineers and pilots, GNAT Aviation is built on a strong foundation of technical knowledge and practical industry experience. Our multidisciplinary team brings together expertise in aircraft and aero engine maintenance, airline operations, asset management, aerospace engineering, manufacturing and aviation commerce.",
+    "Our business portfolio encompasses aircraft and aero engine technical services, aircraft and engine acquisition and sales, parts trading, maintenance, repair and overhaul (MRO), aircraft refurbishment, asset recovery, tooling design and engineering project development.",
+    "Through strategic acquisitions, industry partnerships and an expanding international network, GNAT Aviation connects customers with the technical capabilities and commercial resources required to address complex aviation challenges.",
+    "With our roots in India and a global outlook, we are committed to delivering practical, reliable and commercially effective aviation solutions, with a focus on safety, quality, integrity and customer confidence.",
+    "At GNAT Aviation, our purpose extends beyond providing individual services — we strive to simplify aviation complexities and enable our customers to move forward with confidence.",
   ],
+  vision:
+    "To become a globally trusted aviation technical services and engineering solutions partner, recognised for technical excellence, integrity and customer confidence.",
+  mission:
+    "To deliver reliable, technically sound and commercially effective aviation solutions through engineering expertise, disciplined project execution and strategic industry collaboration.",
   offices: {
     hyderabadHq: {
       title: "Hyderabad Operational HQ",
@@ -61,7 +104,7 @@ export const SITE_INFO = {
       address:
         "Sy. No. 98, 8A (1/4), Mammidipally Special Economic Zone, GMR Aerospace & Industrial Park, near Rajiv Gandhi International Airport, Hyderabad 500108, Telangana, India",
       focus:
-        "On-wing AOG dispatch, engine consultancy, records audit & engineering operations.",
+        "On-wing technical dispatch, aircraft & engine engineering, records audit & MRO coordination.",
     },
     hyderabadReg: {
       title: "Hyderabad Registered Office",
@@ -75,19 +118,408 @@ export const SITE_INFO = {
       title: "Dubai Regional Desk",
       badge: "Middle East Hub",
       address:
-        "Dubai Aviation & MRO Liaison Office, Dubai, United Arab Emirates (48-hour rapid regional mobilization)",
-      focus: "Middle East operator support, lessor liaison & AOG response.",
+        "Dubai Aviation & MRO Liaison Office, Dubai, United Arab Emirates",
+      focus:
+        "Middle East operator support, lessor liaison, asset management & AOG response.",
     },
-    northAmerica: {
-      title: "USA & Canada Engineering Desks",
+    usa: {
+      title: "USA Engineering Desk",
       badge: "North America",
       address:
-        "Technical Engineering & FAA Repair Development Liaison, United States & Canada",
+        "Technical Engineering & FAA Repair Development Liaison, United States",
       focus:
-        "FAA/DER repair engineering, material sourcing, PMA/DER evaluation & shop visit oversight.",
+        "FAA/DER repair engineering, material sourcing, parts trading & shop visit oversight.",
     },
   },
 };
+
+export const CAPABILITIES_CATALOG: CapabilityPillar[] = [
+  {
+    number: "01",
+    id: "aircraft-technical-services",
+    title: "Aircraft Technical Services",
+    shortTitle: "Aircraft Technical Services",
+    summary:
+      "End-to-end aircraft pre-purchase inspections, physical condition audits, records due diligence, acceptance support, and refurbishment oversight.",
+    image: "/images/charter-mro-hangar.jpg",
+    imageAlt: "Commercial aircraft undergoing technical inspection inside an MRO hangar",
+    detailHref: "/services/lease-return/",
+    capabilities: [
+      "Aircraft pre-purchase inspections (PPI)",
+      "Aircraft physical condition assessments",
+      "Aircraft technical records review",
+      "Aircraft technical due diligence",
+      "Aircraft acceptance and delivery support",
+      "Aircraft maintenance oversight",
+      "Aircraft refurbishment and modification support",
+      "Aircraft operational and technical support",
+    ],
+  },
+  {
+    number: "02",
+    id: "aero-engine-technical-services",
+    title: "Aero Engine Technical Services",
+    shortTitle: "Aero Engine Technical Services",
+    summary:
+      "Borescope inspections, on-wing engineering, engine performance health evaluation, repair coordination, lifecycle management, and AOG support.",
+    image: "/images/borescope-inspection.jpg",
+    imageAlt: "Aero engine borescope inspection and shop technical review",
+    detailHref: "/services/on-wing-aog/",
+    capabilities: [
+      "Engine technical condition assessments",
+      "Borescope inspection support (BSI)",
+      "Engine performance and health assessments",
+      "On-wing technical support",
+      "Engine troubleshooting support",
+      "Engine maintenance scope evaluation",
+      "Engine repair and overhaul coordination",
+      "Engine lifecycle management",
+      "Aircraft on Ground (AOG) technical support",
+    ],
+  },
+  {
+    number: "03",
+    id: "aircraft-engine-parts-trading",
+    title: "Aircraft & Engine Parts Trading",
+    shortTitle: "Parts Trading",
+    summary:
+      "Global sourcing, trading, exchange, liquidation, and certified traceability assessment for serviceable aircraft and aero engine components.",
+    image: "/images/aviation-parts-trading.jpg",
+    imageAlt: "Certified aircraft and aero engine spare parts prepared on inspection trays",
+    detailHref: "/parts-trading/",
+    capabilities: [
+      "Aircraft spare parts trading",
+      "Aero engine parts and module trading",
+      "Aircraft component procurement and supply",
+      "New and Used Serviceable Material (USM) sourcing",
+      "Rotable and consumable parts supply",
+      "Life Limited Parts (LLP) sourcing",
+      "Aircraft and engine component exchange solutions",
+      "Surplus inventory acquisition and liquidation",
+      "Aviation material remarketing",
+      "AOG material sourcing and supply support",
+      "Material certification and traceability assessment",
+      "Global aviation supply chain coordination",
+    ],
+  },
+  {
+    number: "04",
+    id: "aircraft-engine-asset-management",
+    title: "Aircraft & Engine Asset Management",
+    shortTitle: "Asset Management",
+    summary:
+      "Acquisition and sales facilitation, lease transitions, redelivery oversight, aircraft teardowns, component harvesting, and risk evaluation.",
+    image: "/images/aircraft-teardown-project.jpg",
+    imageAlt: "Commercial aircraft teardown and asset recovery inside MRO hangar",
+    detailHref: "/services/asset-management/",
+    capabilities: [
+      "Aircraft and engine acquisition support",
+      "Aircraft and engine sales facilitation",
+      "Asset technical evaluation",
+      "Asset lifecycle management",
+      "Aircraft and engine lease transition support",
+      "Lease return and redelivery management",
+      "Remaining-life and residual-value assessments",
+      "Aircraft and engine teardown management",
+      "Asset recovery and component harvesting",
+      "Aircraft and engine remarketing",
+      "Technical and commercial risk assessment",
+    ],
+  },
+  {
+    number: "05",
+    id: "mro-management-support",
+    title: "MRO Management & Support",
+    shortTitle: "MRO Management & Support",
+    summary:
+      "Shop visit management, MRO vendor qualification, repair scope optimisation, alternate approved repair solutions, and TAT/cost control.",
+    image: "/images/borescope-engineer.jpg",
+    imageAlt: "Aviation engineer conducting MRO technical surveillance in hangar",
+    detailHref: "/services/lifecycle-repair/",
+    capabilities: [
+      "Aircraft and engine maintenance management",
+      "Engine shop visit management",
+      "MRO identification and vendor qualification",
+      "Repair and overhaul management",
+      "Component repair management",
+      "Maintenance scope optimisation",
+      "Evaluation of alternative approved repair solutions",
+      "Technical surveillance and maintenance oversight",
+      "Maintenance cost optimisation",
+      "Turnaround time optimisation",
+      "Maintenance documentation review",
+    ],
+  },
+  {
+    number: "06",
+    id: "aviation-engineering-project-management",
+    title: "Aviation Engineering & Project Management",
+    shortTitle: "Engineering & Project Management",
+    summary:
+      "Feasibility evaluations, engineering planning, technical specifications, equipment procurement, regulatory coordination, and strategic execution.",
+    image: "/images/hero-aviation-bg.jpg",
+    imageAlt: "Twilight MRO hangar aviation engineering operations",
+    detailHref: "/projects/",
+    capabilities: [
+      "Aviation project feasibility assessments",
+      "Technical and commercial project evaluations",
+      "Engineering project planning",
+      "Project execution and management support",
+      "Engineering resource coordination",
+      "Technical specification development",
+      "Equipment identification and procurement support",
+      "Vendor qualification and technical evaluation",
+      "Aviation technology integration",
+      "Regulatory and certification coordination",
+      "Strategic aviation project development",
+    ],
+  },
+  {
+    number: "07",
+    id: "business-general-aviation",
+    title: "Business & General Aviation Solutions",
+    shortTitle: "Business & General Aviation",
+    summary:
+      "Dedicated support for corporate aircraft acquisitions, technical management, interior/exterior refurbishment, and executive charter coordination.",
+    image: "/images/charter-mro-hangar.jpg",
+    imageAlt: "Corporate business jet inside modern maintenance hangar",
+    detailHref: "/services/mro-charter/",
+    capabilities: [
+      "Corporate and executive aircraft acquisition support",
+      "Business aircraft technical management support",
+      "Aircraft interior refurbishment solutions",
+      "Aircraft exterior refurbishment coordination",
+      "Aircraft maintenance and operational support",
+      "Executive charter coordination",
+      "Aircraft ownership and lifecycle support",
+      "Customised aviation solutions",
+    ],
+  },
+  {
+    number: "08",
+    id: "aviation-capability-infrastructure",
+    title: "Aviation Capability & Infrastructure Development",
+    shortTitle: "Capability & Infrastructure",
+    summary:
+      "Turnkey aircraft & aero engine MRO facility development, test cell planning, training infrastructure, and regulatory approval readiness.",
+    image: "/images/precision-tooling-gse.jpg",
+    imageAlt: "MRO facility equipment and aerospace infrastructure development",
+    capabilities: [
+      "Aircraft MRO facility development",
+      "Aero engine MRO facility development",
+      "Engine test facility development",
+      "Aviation tooling and equipment planning",
+      "Maintenance capability development",
+      "Aviation training infrastructure development",
+      "Flight simulation facility development",
+      "Aircraft design and manufacturing project support",
+      "Aviation organisational development",
+      "Regulatory approval readiness and certification support",
+    ],
+  },
+  {
+    number: "09",
+    id: "tool-design-manufacturing",
+    title: "Tool Design & Manufacturing",
+    shortTitle: "Tool Design & Manufacturing",
+    summary:
+      "Customised jigs, fixtures, special-purpose tooling, precision machining, assembly/disassembly tools, and Ground Support Equipment (GSE).",
+    image: "/images/precision-tooling-gse.jpg",
+    imageAlt: "Precision CNC-machined aerospace tooling fixtures and GSE stand",
+    introParagraphs: [
+      "GNAT Aviation provides customised tool design and manufacturing solutions catering to aerospace, defence and aviation MRO requirements. Our solutions encompass jigs, fixtures, special-purpose tools, assembly and disassembly tooling, inspection fixtures, and ground support equipment.",
+      "From concept development and detailed engineering to precision manufacturing and functional validation, we focus on delivering reliable, efficient and application-specific tooling solutions that enhance operational productivity, safety and quality.",
+    ],
+    capabilities: [
+      "CAD Support – 2D Drafting, 3D Modelling & Engineering Drawings",
+      "Tool Design & Development",
+      "Jigs & Fixtures Design and Manufacturing",
+      "Special-Purpose Tooling",
+      "Precision Machining & Manufacturing",
+      "Aircraft & Aeroengine MRO Tooling",
+      "Assembly & Disassembly Tooling",
+      "Ground Support Equipment (GSE)",
+      "Lifting, Handling & Transportation Equipment",
+      "Inspection & Testing Fixtures",
+      "Reverse Engineering & Design Optimisation",
+      "Tool Validation, Refurbishment & Modification",
+    ],
+  },
+  {
+    number: "10",
+    id: "other-services",
+    title: "Other Services",
+    shortTitle: "Other Services",
+    summary:
+      "Bespoke advisory, custom technical consulting, and specialized aviation support tailored to unique fleet and regulatory mandates.",
+    image: "/images/aircraft-teardown-project.jpg",
+    imageAlt: "Tailored aviation consultancy and technical support operations",
+    detailHref: "/contact/?service=Other+Services",
+    capabilities: [
+      "Custom aviation technical & commercial advisory",
+      "Ad-hoc regulatory, records & engineering audits",
+      "Tailored fleet transition & special-mission logistics",
+    ],
+  },
+];
+
+export const PREVIOUS_PROJECTS: PreviousProject[] = [
+  {
+    no: 1,
+    projectType: "Aircraft pre-purchase inspections",
+    description:
+      "Pre-purchase inspection projects covering Boeing 737-800, Cessna 152/172 and Citation 550 aircraft.",
+    category: "Aircraft",
+    image: "/images/charter-mro-hangar.jpg",
+  },
+  {
+    no: 2,
+    projectType: "Aircraft acquisition & teardown",
+    description:
+      "Aircraft purchase and teardown projects involving Boeing 747-400, Boeing 737-300 and ATR 72 aircraft.",
+    category: "Aircraft",
+    image: "/images/aircraft-teardown-project.jpg",
+  },
+  {
+    no: 3,
+    projectType: "Aircraft & engine parts trading",
+    description:
+      "Parts trading assignments associated with ATR 72-500 and Boeing 747-400 aircraft.",
+    category: "Parts & MRO",
+    image: "/images/aviation-parts-trading.jpg",
+  },
+  {
+    no: 4,
+    projectType: "Engine MRO establishment",
+    description:
+      "CFM56-series engine MRO establishment project for Global Engine Maintenance.",
+    category: "Parts & MRO",
+    image: "/images/precision-tooling-gse.jpg",
+  },
+  {
+    no: 5,
+    projectType: "Engine overhaul",
+    description:
+      "Overhaul-related assignments covering CF6-80C2, PW206, PT6 and PW127 engines.",
+    category: "Aero Engines",
+    image: "/images/borescope-engineer.jpg",
+  },
+  {
+    no: 6,
+    projectType: "Engine repair & exchange",
+    description:
+      "Repair and exchange assignments involving PW206, PW207C and JT8D engines.",
+    category: "Aero Engines",
+    image: "/images/aviation-parts-trading.jpg",
+  },
+  {
+    no: 7,
+    projectType: "Engine borescope inspections",
+    description:
+      "Borescope inspection assignments covering Airbus A319/A320, CRJ200 and helicopter engine platforms.",
+    category: "Aero Engines",
+    image: "/images/borescope-inspection.jpg",
+  },
+  {
+    no: 8,
+    projectType: "Engine performance & technical reviews",
+    description:
+      "Engine performance, maintenance and repair reviews across commercial, business and rotary-wing aviation.",
+    category: "Aero Engines",
+    image: "/images/engine-cutaway-3d.jpg",
+  },
+  {
+    no: 9,
+    projectType: "Engine maintenance planning",
+    description:
+      "PT6A engine maintenance planning review for Trans Maldivian Airways.",
+    category: "Aero Engines",
+    image: "/images/charter-mro-hangar.jpg",
+  },
+  {
+    no: 10,
+    projectType: "Aircraft major maintenance",
+    description:
+      "Pre-buy inspection and major maintenance assignment involving three Cessna 152 aircraft.",
+    category: "Cabin & Maintenance",
+    image: "/images/hero-aviation-bg.jpg",
+  },
+  {
+    no: 11,
+    projectType: "Aircraft cabin refurbishment",
+    description:
+      "Cabin side panel refurbishment and overhead panel lettering for Indian Air Force Boeing 737-200 aircraft.",
+    category: "Cabin & Maintenance",
+    image: "/images/aircraft-teardown-project.jpg",
+  },
+];
+
+export const GALLERY_ITEMS: GalleryItem[] = [
+  {
+    id: "teardown-hangar",
+    category: "Aircraft Teardown",
+    title: "Commercial Airframe Teardown & Harvesting",
+    caption:
+      "Structured aircraft disassembly, structural recovery, and tagged rotable component harvesting in hangar.",
+    image: "/images/aircraft-teardown-project.jpg",
+  },
+  {
+    id: "parts-inventory",
+    category: "Aircraft & Engine Parts",
+    title: "Certified Aircraft & Engine Parts Trading",
+    caption:
+      "Serviceable aircraft & aero engine modules, hydraulic actuators, and avionics LRUs staged with full release traceability.",
+    image: "/images/aviation-parts-trading.jpg",
+  },
+  {
+    id: "borescope-field",
+    category: "Engine Borescope",
+    title: "On-Wing Video Borescope Inspection (BSI)",
+    caption:
+      "High-definition compressor, combustor, and hot-section turbine borescope diagnostics for commercial and regional fleets.",
+    image: "/images/borescope-inspection.jpg",
+  },
+  {
+    id: "borescope-surveillance",
+    category: "Engine Borescope",
+    title: "Field Borescope & Health Assessment",
+    caption:
+      "On-site engineering review of gas-path serviceability limits and maintenance planning compliance.",
+    image: "/images/borescope-engineer.jpg",
+  },
+  {
+    id: "mro-hangar",
+    category: "MRO & Tooling",
+    title: "Aircraft MRO & Pre-Purchase Hangar Support",
+    caption:
+      "Pre-buy physical inspections, maintenance surveillance, and lease transition oversight across commercial and business fleets.",
+    image: "/images/charter-mro-hangar.jpg",
+  },
+  {
+    id: "tooling-gse",
+    category: "MRO & Tooling",
+    title: "Custom Tool Design & Precision GSE",
+    caption:
+      "CNC-machined aerospace jigs, calibration fixtures, and engine transport stands engineered for MRO and defence facilities.",
+    image: "/images/precision-tooling-gse.jpg",
+  },
+  {
+    id: "airframe-check",
+    category: "MRO & Tooling",
+    title: "Major Maintenance & Line Station Support",
+    caption:
+      "Scheduled check oversight and operational technical support from Hyderabad HQ and global partner facilities.",
+    image: "/images/hero-aviation-bg.jpg",
+  },
+  {
+    id: "module-architecture",
+    category: "Aircraft & Engine Parts",
+    title: "Propulsion Module & Rotor Assembly Verification",
+    caption:
+      "Life-limited part (LLP) audit, airfoil repair-versus-replace assessment, and module exchange coordination.",
+    image: "/images/fan-blades.jpg",
+  },
+];
 
 export const HERO_METRICS = [
   {
@@ -142,7 +574,7 @@ export const SERVICES: ServiceDetail[] = [
     description:
       "When an aircraft is grounded or approaching a scheduled check, every hour counts. Our field engineers mobilize rapidly across Indian, Middle Eastern, and international stations to diagnose engine anomalies, perform high-definition video borescope inspections (BSI), execute approved on-wing repairs, and supervise QEC builds and engine removal/installation events.",
     highlights: [
-      "24/7 AOG rapid mobilization from Hyderabad, Dubai, USA & Canada",
+      "24/7 AOG rapid mobilization from Hyderabad, Dubai & the USA",
       "Full-engine video borescope inspections (LPC, HPC, Combustor, HPT, LPT)",
       "On-wing blade blending, seal replacement & LRU fault isolation",
       "Engine removal, QEC configuration & installation oversight",
@@ -464,7 +896,7 @@ export const WHY_GNAT = [
     number: "01",
     title: "Local expertise",
     description:
-      "Responsive technical support from aero engine engineers based in Hyderabad, backed by hubs in Dubai, the USA, and Canada.",
+      "Responsive technical support from engineers based in Hyderabad, backed by hubs in Dubai and the USA.",
     metric: "< 48 Hr Regional Mobilization",
   },
   {
@@ -562,12 +994,12 @@ export const INSIGHTS: InsightArticle[] = [
     keyTakeaways: [
       "India's MRO demand is projected to reach $5.7 billion by 2030 across narrowbody, widebody, and regional fleets.",
       "Operating from Mammidipally SEZ places GNAT engineers minutes from RGIA aircraft stands and cargo gateways.",
-      "Cross-border coordination with Dubai, USA, and Canada desks enables sub-48-hour regional mobilization.",
+      "Cross-border coordination with Dubai and USA desks enables rapid regional mobilization.",
     ],
     body: [
       "Industry analyses from The Hindu BusinessLine, Alton Aviation Consultancy, and Crisil Ratings underscore a structural shift in South Asian aviation: rapid fleet induction combined with heavy reliance on global leasing structures.",
       "Historically, Indian carriers had to fly foreign technical consultants in for routine pre-purchase inspections, borescopes, and lease return oversight—adding travel lead time and currency cost. GNAT Aviation bridges that gap locally from Hyderabad's Mammidipally SEZ.",
-      "Coupled with our international engineering presence in Dubai, the USA, and Canada, our team delivers real-time shop floor surveillance globally while providing on-the-ground responsiveness at India's busiest aviation hubs.",
+      "Coupled with our international engineering presence in Dubai and the USA, our team delivers real-time shop floor surveillance globally while providing on-the-ground responsiveness at India's busiest aviation hubs.",
     ],
   },
   {

@@ -1,6 +1,15 @@
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
-import { SERVICES, SITE_INFO } from "@/data/aviationData";
+import { Mail, MapPin } from "lucide-react";
+import { SITE_INFO } from "@/data/aviationData";
+
+const FOOTER_SERVICES = [
+  { href: "/services/#aircraft-technical-services", label: "Aircraft Technical Services" },
+  { href: "/services/#aero-engine-technical-services", label: "Aero Engine Technical Services" },
+  { href: "/parts-trading/", label: "Aircraft & Engine Parts Trading" },
+  { href: "/services/#aircraft-engine-asset-management", label: "Aircraft & Engine Asset Management" },
+  { href: "/services/#mro-management-support", label: "MRO Management & Support" },
+  { href: "/services/#tool-design-manufacturing", label: "Tool Design & Manufacturing" },
+];
 
 export default function Footer() {
   return (
@@ -20,20 +29,13 @@ export default function Footer() {
                 className="h-[54px] w-auto block"
               />
             </Link>
-            <p className="mt-4 leading-relaxed text-[15px] max-w-[320px] text-[#C5D3E6]">
-              Localization, optimization and lifecycle management for aero engines in India, supporting global airlines, lessors and corporate operators.
+            <p className="mt-4 leading-relaxed text-[14.5px] max-w-[340px] text-[#C5D3E6]">
+              Integrated aviation engineering and technical solutions across aircraft, aero engines, parts trading, MRO management, tooling design, and asset lifecycles.
             </p>
             <div className="mt-5 flex flex-col gap-2 text-[14px]">
               <a
-                href={SITE_INFO.phoneHref}
-                className="inline-flex items-center gap-2 text-white hover:text-[#F0B000] transition-colors font-semibold"
-              >
-                <Phone className="w-4 h-4 text-[#F0B000]" />
-                <span>24/7 AOG: {SITE_INFO.phone}</span>
-              </a>
-              <a
                 href={SITE_INFO.emailHref}
-                className="inline-flex items-center gap-2 text-[#C5D3E6] hover:text-white transition-colors"
+                className="inline-flex items-center gap-2 text-white hover:text-[#F0B000] transition-colors font-semibold"
               >
                 <Mail className="w-4 h-4 text-[#F0B000]" />
                 <span>{SITE_INFO.email}</span>
@@ -42,65 +44,68 @@ export default function Footer() {
           </div>
 
           {/* Services Column */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-3">
             <div className="text-white font-semibold mb-3.5 text-[16px]">
-              Services
+              Services &amp; Capabilities
             </div>
-            <div className="flex flex-col gap-2.5 text-[15px]">
-              {SERVICES.map((svc) => (
+            <div className="flex flex-col gap-2.5 text-[14px]">
+              {FOOTER_SERVICES.map((svc) => (
                 <Link
-                  key={svc.id}
+                  key={svc.href}
                   href={svc.href}
                   className="hover:text-white transition-colors"
                 >
-                  {svc.shortTitle}
+                  {svc.label}
                 </Link>
               ))}
+              <Link
+                href="/services/"
+                className="text-[#F0B000] hover:text-white font-semibold transition-colors"
+              >
+                View all 10 capabilities →
+              </Link>
             </div>
           </div>
 
-          {/* Company Column */}
+          {/* Navigation, Gallery & Partnerships Column */}
           <div className="lg:col-span-2">
             <div className="text-white font-semibold mb-3.5 text-[16px]">
-              Company
+              Explore GNAT
             </div>
-            <div className="flex flex-col gap-2.5 text-[15px]">
+            <div className="flex flex-col gap-2.5 text-[14px]">
+              <Link href="/" className="hover:text-white transition-colors">
+                Home
+              </Link>
               <Link href="/about/" className="hover:text-white transition-colors">
-                About us
-              </Link>
-              <Link href="/why-gnat/" className="hover:text-white transition-colors">
-                Why GNAT
+                About Us
               </Link>
               <Link
-                href="/engine-coverage/"
+                href="/parts-trading/"
                 className="hover:text-white transition-colors"
               >
-                Engine coverage
+                Parts Trading
               </Link>
-              <Link
-                href="/clients/"
-                className="hover:text-white transition-colors"
-              >
-                Clients &amp; associations
+              <Link href="/projects/" className="hover:text-white transition-colors">
+                Projects
               </Link>
-              <Link
-                href="/insights/"
-                className="hover:text-white transition-colors"
-              >
-                Projects &amp; insights
+              <Link href="/gallery/" className="hover:text-white transition-colors">
+                Gallery
+              </Link>
+              <Link href="/clients/" className="hover:text-white transition-colors">
+                Our Partnerships
               </Link>
               <Link href="/contact/" className="hover:text-white transition-colors">
-                Contact
+                Contact Us
               </Link>
             </div>
           </div>
 
-          {/* Offices Column */}
-          <div className="lg:col-span-4">
+          {/* Global Offices Column (Hyderabad HQ + Dubai & USA only) */}
+          <div className="lg:col-span-3">
             <div className="text-white font-semibold mb-3.5 text-[16px]">
               Global Offices
             </div>
-            <div className="space-y-3 text-[14px] leading-relaxed">
+            <div className="space-y-3.5 text-[14px] leading-relaxed">
               <div className="flex gap-2.5 items-start">
                 <MapPin className="w-4 h-4 text-[#F0B000] shrink-0 mt-1" />
                 <div>
@@ -111,8 +116,8 @@ export default function Footer() {
               <div className="flex gap-2.5 items-start">
                 <MapPin className="w-4 h-4 text-[#F0B000] shrink-0 mt-1" />
                 <div>
-                  <span className="text-white font-semibold">Dubai, USA &amp; Canada: </span>
-                  Regional engineering, MRO liaison, FAA/DER repair development &amp; 48-hour rapid AOG dispatch hubs.
+                  <span className="text-white font-semibold">Dubai &amp; USA: </span>
+                  Regional engineering, MRO liaison, FAA/DER repair development &amp; technical support hubs.
                 </div>
               </div>
             </div>

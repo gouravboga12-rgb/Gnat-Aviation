@@ -22,11 +22,11 @@ const sourceSans = Source_Sans_3({
 
 export const metadata: Metadata = {
   title: {
-    default: "GNAT Aviation | Aero Engine Consultancy & Lifecycle Management in India",
+    default: "GNAT Aviation | Integrated Aviation Engineering & Technical Support Solutions",
     template: "%s | GNAT Aviation",
   },
   description:
-    "GNAT Aviation is a Hyderabad-based aero engine consultancy & MRO services company supporting airlines, lessors, and operators with 24/7 AOG support, lease redelivery, PMA/DER repair strategy, and engine asset management.",
+    "GNAT Aviation provides integrated aviation technical solutions across aircraft, aero engines, parts trading, asset management, MRO oversight, and custom tool design & manufacturing.",
 };
 
 export default function RootLayout({

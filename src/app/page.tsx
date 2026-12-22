@@ -4,107 +4,152 @@ import Link from "next/link";
 import { useState } from "react";
 import {
   ArrowRight,
-  BookOpen,
   Building2,
+  Camera,
+  CheckCircle2,
   Compass,
-  Cpu,
+  FolderKanban,
+  Handshake,
   Layers,
   Mail,
-  Phone,
-  ShieldCheck,
+  PackageSearch,
   Wrench,
 } from "lucide-react";
-import { DynamicTurbofanEngine3D } from "@/components/Dynamic3D";
 import LazyVideo from "@/components/LazyVideo";
-import AnimatedCounter from "@/components/AnimatedCounter";
 import SectorMarqueeShowcase from "@/components/SectorMarqueeShowcase";
 import SkeletonImage from "@/components/SkeletonMedia";
 import CTASection from "@/components/CTASection";
-import { HERO_METRICS, SERVICES, SITE_INFO } from "@/data/aviationData";
+import {
+  CAPABILITIES_CATALOG,
+  GALLERY_ITEMS,
+  SITE_INFO,
+} from "@/data/aviationData";
 
 const PAGE_DIRECTORY = [
   {
     href: "/about/",
-    eyebrow: "COMPANY & LEADERSHIP",
+    eyebrow: "COMPANY & ADVANTAGE",
     title: "About Us",
     description:
-      "Headquartered at GMR Aerospace & Industrial Park in Hyderabad with international engineering desks in Dubai, the USA, and Canada.",
+      "Founded in 2015 by aviation engineers and pilots — combining operational expertise, vision, and Why GNAT advantages.",
     icon: Building2,
     cta: "Explore About Us",
   },
   {
     href: "/services/",
-    eyebrow: "FIVE SPECIALIZED DIVISIONS",
-    title: "Services",
+    eyebrow: "10 SERVICE PILLARS",
+    title: "Services & Capabilities",
     description:
-      "Dedicated divisions covering 24/7 on-wing AOG, asset management, lease redelivery, PMA/DER repair strategy, and MRO/charter support.",
+      "Aircraft & engine technical services, asset management, MRO oversight, infrastructure development, and custom tooling.",
     icon: Wrench,
-    cta: "Explore Services",
+    cta: "Explore Capabilities",
   },
   {
-    href: "/engine-coverage/",
-    eyebrow: "COMMERCIAL & REGIONAL",
-    title: "Engine Coverage",
+    href: "/parts-trading/",
+    eyebrow: "PARTS & TRACEABILITY",
+    title: "Parts Trading",
     description:
-      "Platform capabilities across CFM56, LEAP, V2500, GE90, GEnx, Trent 700/900, CF6, PW100, CFE738, and PT6 powerplants.",
-    icon: Cpu,
-    cta: "Explore Engines",
+      "Aircraft & aero engine spare parts, New/USM sourcing, LLP procurement, component exchanges, and AOG material supply.",
+    icon: PackageSearch,
+    cta: "Open Parts Trading",
+  },
+  {
+    href: "/projects/",
+    eyebrow: "11 TRACK RECORDS",
+    title: "Projects",
+    description:
+      "Documented assignments across Boeing 747/737, Airbus A320, ATR 72, Cessna, Citation, CFM56, CF6, PT6, and PW127 platforms.",
+    icon: FolderKanban,
+    cta: "View Projects",
+  },
+  {
+    href: "/gallery/",
+    eyebrow: "OPERATIONS MEDIA",
+    title: "Gallery",
+    description:
+      "Field visuals from aircraft teardown hangars, serviceable parts staging, video borescope inspections, and precision GSE.",
+    icon: Camera,
+    cta: "Browse Gallery",
   },
   {
     href: "/clients/",
-    eyebrow: "36 INDUSTRY ASSOCIATIONS",
-    title: "Clients & Associations",
+    eyebrow: "INDUSTRY TRUST",
+    title: "Our Partnerships",
     description:
-      "30 GNAT Aviation & 6 GRETEL project associations across Air India, IndiGo, Vistara, Aircastle, Carlyle, AIESL, GMR, and Indian Air Force.",
-    icon: ShieldCheck,
-    cta: "View Full Directory",
+      "36 proven associations across global airlines, aircraft lessors, MRO facilities, defense aviation, and GRETEL division.",
+    icon: Handshake,
+    cta: "View Partnerships",
   },
   {
-    href: "/why-gnat/",
-    eyebrow: "COMPETITIVE EDGE",
-    title: "Why GNAT",
+    href: "/services/#tool-design-manufacturing",
+    eyebrow: "AEROSPACE TOOLING",
+    title: "Tool Design & Mfg",
     description:
-      "Local RGIA engineering presence, lessor-focused oversight, 30–40% material savings by design, and full back-to-birth traceability.",
-    icon: Compass,
-    cta: "Explore Advantages",
-  },
-  {
-    href: "/insights/",
-    eyebrow: "CASE STUDIES & BRIEFS",
-    title: "Insights",
-    description:
-      "Technical project briefs on CFM56 lease returns, India's $5.7B MRO trajectory, and FAA-PMA/DER shop visit economics.",
-    icon: BookOpen,
-    cta: "Read Insights",
-  },
-  {
-    href: "/services/lease-return/",
-    eyebrow: "FOUR-PILLAR REDELIVERY",
-    title: "Lease Return",
-    description:
-      "End-of-lease technical liaison, pre-purchase inspections (PPI), green-time valuation, and clean handover oversight.",
+      "Custom CNC jigs, fixtures, special-purpose tooling, assembly/disassembly tools, and Ground Support Equipment (GSE).",
     icon: Layers,
-    cta: "Explore Lease Return",
+    cta: "Explore Tooling",
   },
   {
     href: "/contact/",
-    eyebrow: "24/7 AOG DISPATCH",
-    title: "Contact",
+    eyebrow: "ENGINEERING DESK",
+    title: "Contact Us",
     description:
-      "Direct access to our Hyderabad operational HQ, 24/7 AOG hotline (+91 91772 32304), and international engineering desks.",
+      "Submit technical enquiries, parts sourcing requests, or support briefs to our Hyderabad HQ, Dubai, and USA teams.",
     icon: Mail,
-    cta: "Contact Desk",
+    cta: "Submit Enquiry",
+  },
+];
+
+const HERO_MEDIA_TABS = [
+  {
+    id: "teardown" as const,
+    mobileLabel: "Teardown",
+    desktopLabel: "Aircraft Teardown",
+    badge: "AIRCRAFT TEARDOWN & ASSET RECOVERY",
+    meta: "B747 / B737 / ATR 72",
+    image: "/images/aircraft-teardown-project.jpg",
+    alt: "Commercial aircraft teardown and rotable component harvesting in modern MRO hangar",
+    captionTitle: "CONTROLLED TEARDOWN & HARVESTING",
+    captionText:
+      "End-to-end disassembly, structural evaluation, serviceable material tagging, and asset value recovery across commercial airframes.",
+  },
+  {
+    id: "parts" as const,
+    mobileLabel: "Parts Trading",
+    desktopLabel: "Aircraft & Engine Parts",
+    badge: "CERTIFIED SPARES & ROTABLES",
+    meta: "NEW / USM / LLP",
+    image: "/images/aviation-parts-trading.jpg",
+    alt: "Aircraft and aero engine rotable parts and serviceable hardware arranged on inspection trays",
+    captionTitle: "GLOBAL PARTS SUPPLY & TRACEABILITY",
+    captionText:
+      "Curated aircraft & engine modules, serviceable components, life-limited parts (LLP), and full regulatory release certification.",
+  },
+  {
+    id: "borescope" as const,
+    mobileLabel: "Borescope & MRO",
+    desktopLabel: "Borescope & MRO",
+    badge: "BORESCOPE & HANGAR SURVEILLANCE",
+    meta: "BSI / PPI / MRO",
+    image: "/images/borescope-inspection.jpg",
+    alt: "High-precision aviation borescope inspection inside modern MRO hangar",
+    captionTitle: "ON-WING & SHOP TECHNICAL OVERSIGHT",
+    captionText:
+      "Pre-purchase inspections (PPI), borescope evaluations, workscope optimization, and MRO turnaround control worldwide.",
   },
 ];
 
 export default function HomePage() {
-  const [heroView, setHeroView] = useState<"3d" | "video" | "cutaway">("3d");
+  const [heroTab, setHeroTab] = useState<"teardown" | "parts" | "borescope">(
+    "teardown"
+  );
+  const currentHeroMedia =
+    HERO_MEDIA_TABS.find((t) => t.id === heroTab) || HERO_MEDIA_TABS[0];
 
   return (
     <div className="w-full overflow-x-clip">
-      {/* HERO SECTION (Unified twilight backdrop on desktop; dedicated upper photo + clean white lower 3D area on mobile/tablet) */}
+      {/* HERO SECTION */}
       <section className="relative overflow-hidden bg-white lg:bg-[#07172D]">
-        {/* Desktop Full-Hero Background Image + Overlay */}
         <img
           src="/images/hero-aviation-bg.jpg"
           alt=""
@@ -116,7 +161,7 @@ export default function HomePage() {
           className="hidden lg:block absolute inset-0 pointer-events-none"
           style={{
             background:
-              "linear-gradient(100deg, rgba(7, 23, 45, 0.88) 0%, rgba(11, 37, 69, 0.72) 50%, rgba(7, 23, 45, 0.62) 100%)",
+              "linear-gradient(100deg, rgba(7, 23, 45, 0.90) 0%, rgba(11, 37, 69, 0.76) 52%, rgba(7, 23, 45, 0.66) 100%)",
           }}
         />
         <svg
@@ -141,7 +186,7 @@ export default function HomePage() {
         </svg>
 
         <div className="lg:max-w-[1240px] lg:mx-auto lg:px-8 lg:py-20 grid grid-cols-1 lg:grid-cols-12 lg:gap-12 items-center relative z-10">
-          {/* Left Copy (On mobile & tablet, only this upper banner displays the twilight MRO hangar background image) */}
+          {/* Left Copy */}
           <div
             className="lg:col-span-6 min-w-0 relative overflow-hidden bg-[#07172D] lg:bg-transparent text-white px-4 sm:px-8 lg:px-0 py-11 sm:py-14 lg:py-0"
             data-aos="fade-right"
@@ -157,7 +202,7 @@ export default function HomePage() {
               className="lg:hidden absolute inset-0 pointer-events-none"
               style={{
                 background:
-                  "linear-gradient(145deg, rgba(7, 23, 45, 0.82) 0%, rgba(11, 37, 69, 0.64) 55%, rgba(7, 23, 45, 0.78) 100%)",
+                  "linear-gradient(145deg, rgba(7, 23, 45, 0.85) 0%, rgba(11, 37, 69, 0.68) 55%, rgba(7, 23, 45, 0.82) 100%)",
               }}
             />
 
@@ -165,50 +210,55 @@ export default function HomePage() {
               <div className="flex items-center gap-3 mb-3 sm:mb-4">
                 <span className="w-7 h-[2px] bg-[#F0B000] shrink-0" />
                 <span className="text-xs sm:text-[13px] tracking-[2.5px] sm:tracking-[3px] font-semibold text-[#F0B000] uppercase">
-                  AERO ENGINE SERVICES
+                  {SITE_INFO.eyebrow}
                 </span>
               </div>
-              <h1 className="font-display text-[32px] sm:text-[46px] lg:text-[52px] leading-[1.13] tracking-tight text-white font-semibold">
-                Aero engine consultancy and lifecycle management in India
+              <h1 className="font-display text-[30px] sm:text-[42px] lg:text-[48px] leading-[1.13] tracking-tight text-white font-semibold">
+                {SITE_INFO.tagline}
               </h1>
-              <p className="text-[16px] sm:text-[19px] lg:text-[20px] leading-[1.55] text-[#DCE6F2] my-5 sm:my-6 max-w-[560px]">
-                Localization, optimization and lifecycle management for aero engines, from on-wing support to lease return.
-              </p>
-              <div className="flex flex-col sm:flex-row flex-wrap gap-3">
+              <div className="mt-4 sm:mt-5 space-y-1.5 max-w-[560px]">
+                <div className="text-[17px] sm:text-[19px] font-semibold text-[#F0B000]">
+                  {SITE_INFO.heroHeadline}
+                </div>
+                <div className="text-sm sm:text-[15px] font-semibold tracking-wide text-white/95">
+                  {SITE_INFO.heroSubheadline}
+                </div>
+                <p className="text-[15px] sm:text-[17px] leading-[1.58] text-[#DCE6F2] pt-1 mb-0">
+                  {SITE_INFO.heroSummary}
+                </p>
+              </div>
+              <div className="flex flex-col sm:flex-row flex-wrap gap-3 mt-6 sm:mt-7">
                 <Link
-                  href="/contact/"
-                  className="inline-flex items-center justify-center gap-2 bg-[#F0B000] hover:bg-[#dfa400] text-[#0B2545] px-6 sm:px-7 py-3.5 rounded font-semibold text-[16px] sm:text-[17px] transition-colors shadow-md"
+                  href="/services/"
+                  className="inline-flex items-center justify-center gap-2 bg-[#F0B000] hover:bg-[#dfa400] text-[#0B2545] px-6 sm:px-7 py-3.5 rounded font-semibold text-[15px] sm:text-[16px] transition-colors shadow-md"
                 >
-                  <span>Request a quote</span>
+                  <span>Explore Our Capabilities</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
-                  href="/services/"
-                  className="inline-flex items-center justify-center gap-2 border border-[#A9C4E8] bg-[#07172D]/35 hover:bg-white/10 text-white px-6 sm:px-7 py-3.5 rounded font-semibold text-[16px] sm:text-[17px] transition-colors"
+                  href="/projects/"
+                  className="inline-flex items-center justify-center gap-2 border border-[#A9C4E8] bg-[#07172D]/40 hover:bg-white/10 text-white px-6 sm:px-7 py-3.5 rounded font-semibold text-[15px] sm:text-[16px] transition-colors"
                 >
-                  <span>Our services</span>
+                  <span>Our Project Experience</span>
                 </Link>
               </div>
-              <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px] sm:text-[16px] text-[#DCE6F2]">
-                <span className="inline-flex items-center gap-2">
-                  <Phone className="w-4 h-4 text-[#F0B000] shrink-0" />
-                  <span>24/7 AOG:</span>
-                  <a
-                    href={SITE_INFO.phoneHref}
-                    className="text-white font-semibold hover:text-[#F0B000] transition-colors"
-                  >
-                    {SITE_INFO.phone}
-                  </a>
-                </span>
+              <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px] sm:text-[15px] text-[#DCE6F2]">
+                <a
+                  href={SITE_INFO.emailHref}
+                  className="inline-flex items-center gap-2 text-white font-semibold hover:text-[#F0B000] transition-colors"
+                >
+                  <Mail className="w-4 h-4 text-[#F0B000] shrink-0" />
+                  <span>{SITE_INFO.email}</span>
+                </a>
                 <span className="text-white/30 hidden sm:inline">•</span>
                 <span className="text-xs sm:text-sm text-[#A9C4E8]">
-                  Hyderabad • Dubai • USA • Canada
+                  Hyderabad • Dubai • USA
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Right 3D Model Column (Clean WHITE backdrop on mobile & tablet; transparent over desktop twilight hero) */}
+          {/* Right Operational Visual Switcher (Teardown, Parts Trading, Borescope & MRO) */}
           <div
             className="lg:col-span-6 min-w-0 bg-white lg:bg-transparent px-4 sm:px-8 lg:px-0 py-7 sm:py-10 lg:py-0"
             data-aos="fade-left"
@@ -216,249 +266,71 @@ export default function HomePage() {
           >
             <div className="flex justify-center lg:justify-end mb-3">
               <div className="grid grid-cols-3 lg:inline-flex w-full lg:w-auto items-center gap-1 p-1 rounded-lg bg-[#EEF3F9] lg:bg-[#061428]/90 border border-[#D5DFEA] lg:border-white/15 backdrop-blur-sm">
-                <button
-                  type="button"
-                  onClick={() => setHeroView("3d")}
-                  className={`px-2 sm:px-3 py-1.5 rounded-md text-[11px] sm:text-xs font-semibold transition-all text-center whitespace-nowrap ${
-                    heroView === "3d"
-                      ? "bg-[#0B2545] text-white lg:bg-[#F0B000] lg:text-[#0B2545] shadow-sm"
-                      : "text-[#3F4A5A] hover:text-[#0B2545] lg:text-[#DCE6F2] lg:hover:text-white lg:hover:bg-white/10"
-                  }`}
-                >
-                  <span className="sm:hidden">3D Engine</span>
-                  <span className="hidden sm:inline">Interactive 3D Engine</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setHeroView("video")}
-                  className={`px-2 sm:px-3 py-1.5 rounded-md text-[11px] sm:text-xs font-semibold transition-all text-center whitespace-nowrap ${
-                    heroView === "video"
-                      ? "bg-[#0B2545] text-white lg:bg-[#F0B000] lg:text-[#0B2545] shadow-sm"
-                      : "text-[#3F4A5A] hover:text-[#0B2545] lg:text-[#DCE6F2] lg:hover:text-white lg:hover:bg-white/10"
-                  }`}
-                >
-                  <span className="sm:hidden">Video Reel</span>
-                  <span className="hidden sm:inline">Aerospace Video Reel</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setHeroView("cutaway")}
-                  className={`px-2 sm:px-3 py-1.5 rounded-md text-[11px] sm:text-xs font-semibold transition-all text-center whitespace-nowrap ${
-                    heroView === "cutaway"
-                      ? "bg-[#0B2545] text-white lg:bg-[#F0B000] lg:text-[#0B2545] shadow-sm"
-                      : "text-[#3F4A5A] hover:text-[#0B2545] lg:text-[#DCE6F2] lg:hover:text-white lg:hover:bg-white/10"
-                  }`}
-                >
-                  <span className="sm:hidden">3D Cutaway</span>
-                  <span className="hidden sm:inline">3D Cutaway Render</span>
-                </button>
+                {HERO_MEDIA_TABS.map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setHeroTab(tab.id)}
+                    className={`px-2 sm:px-3 py-1.5 rounded-md text-[11px] sm:text-xs font-semibold transition-all text-center whitespace-nowrap ${
+                      heroTab === tab.id
+                        ? "bg-[#0B2545] text-white lg:bg-[#F0B000] lg:text-[#0B2545] shadow-sm"
+                        : "text-[#3F4A5A] hover:text-[#0B2545] lg:text-[#DCE6F2] lg:hover:text-white lg:hover:bg-white/10"
+                    }`}
+                  >
+                    <span className="sm:hidden">{tab.mobileLabel}</span>
+                    <span className="hidden sm:inline">{tab.desktopLabel}</span>
+                  </button>
+                ))}
               </div>
             </div>
 
-            {heroView === "3d" && <DynamicTurbofanEngine3D />}
-
-            {heroView === "video" && (
-              <div className="rounded-2xl overflow-hidden shadow-[0_24px_60px_-15px_rgba(0,0,0,0.65)] border border-white/15 bg-[#07172D]">
-                <div className="flex items-center justify-between px-4 py-2.5 bg-[#08192F] border-b border-white/10 text-xs text-[#DCE6F2]">
-                  <span className="font-semibold tracking-wider uppercase flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#F0B000]" />
-                    GNAT Aviation Operations Showcase
-                  </span>
-                  <span className="text-[#A9C4E8] font-mono">16:9 HD</span>
-                </div>
-                <LazyVideo
-                  src="/videos/gnat-aerospace-showcase.mp4"
-                  poster="/images/engine-cutaway-3d.jpg"
-                />
-                <div className="px-4 py-3 bg-[#08192F] border-t border-white/10 text-xs text-[#A9C4E8] flex flex-wrap items-center justify-between gap-2">
-                  <span>Commercial Narrowbody, Widebody &amp; Regional Powerplants</span>
-                  <span className="text-[#F0B000] font-semibold">24/7 Global Support</span>
-                </div>
+            <div className="rounded-2xl overflow-hidden shadow-[0_24px_60px_-15px_rgba(0,0,0,0.55)] border border-[#D5DFEA] lg:border-white/15 bg-[#07172D]">
+              <div className="flex items-center justify-between px-4 py-2.5 bg-[#08192F] border-b border-white/10 text-xs text-[#DCE6F2]">
+                <span className="font-semibold tracking-wider uppercase flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-[#F0B000]" />
+                  {currentHeroMedia.badge}
+                </span>
+                <span className="text-[#A9C4E8] font-mono hidden sm:inline">
+                  {currentHeroMedia.meta}
+                </span>
               </div>
-            )}
-
-            {heroView === "cutaway" && (
-              <div className="rounded-2xl overflow-hidden shadow-[0_24px_60px_-15px_rgba(0,0,0,0.65)] border border-white/15 bg-[#07172D]">
-                <div className="flex items-center justify-between px-4 py-2.5 bg-[#08192F] border-b border-white/10 text-xs text-[#DCE6F2]">
-                  <span className="font-semibold tracking-wider uppercase flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#F0B000]" />
-                    High-Bypass Turbofan Section Cutaway
-                  </span>
-                  <span className="text-[#A9C4E8] font-mono">CFM56 / LEAP / GE90</span>
-                </div>
-                <div className="bg-[#081D3A] p-3 sm:p-4">
-                  <SkeletonImage
-                    src="/images/engine-cutaway-3d.jpg"
-                    alt="High-bypass commercial turbofan cutaway engineering view"
-                    wrapperClassName="w-full aspect-video rounded-lg overflow-hidden"
-                    className="w-full h-full object-contain"
-                    dark
-                    priority
-                  />
-                </div>
-                <div className="px-4 py-3 bg-[#08192F] border-t border-white/10 text-xs text-[#DCE6F2] space-y-1">
-                  <div className="font-semibold text-[#F0B000] tracking-wider uppercase">
-                    FULL GAS-PATH ARCHITECTURE
-                  </div>
-                  <p className="m-0 text-[#A9C4E8]">
-                    Wide-chord fan, multi-stage LPC/HPC compressor, annular combustor &amp; HPT/LPT spools covered under GNAT lifecycle oversight.
-                  </p>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* INDUSTRY METRICS STRIP (Elevated Corporate Stat Cards) */}
-      <section className="bg-[#EEF3F9] border-b border-[#DCE5F0]">
-        <div className="max-w-[1240px] mx-auto px-5 sm:px-8 py-12">
-          <div className="bg-white rounded-2xl border border-[#DCE5F0] shadow-[0_10px_30px_rgba(11,37,69,0.06)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E6EDF5]">
-            {HERO_METRICS.map((metric, idx) => (
-              <div
-                key={metric.label}
-                data-aos="fade-up"
-                data-aos-delay={idx * 75}
-                className="text-center px-6 py-7"
-              >
-                <AnimatedCounter
-                  target={metric.numericTarget}
-                  prefix={metric.prefix}
-                  suffix={metric.suffix}
-                  decimals={metric.decimals}
-                  fallbackDisplay={metric.value}
+              <div className="bg-[#081D3A] p-2.5 sm:p-3">
+                <SkeletonImage
+                  src={currentHeroMedia.image}
+                  alt={currentHeroMedia.alt}
+                  wrapperClassName="w-full aspect-[16/10] rounded-lg overflow-hidden"
+                  className="w-full h-full object-cover"
+                  dark
+                  priority
                 />
-                <div className="font-semibold text-[#0F1A2B] mt-2 text-[16px]">
-                  {metric.label}
+              </div>
+              <div className="px-4 py-3.5 bg-[#08192F] border-t border-white/10 text-xs text-[#DCE6F2] space-y-1">
+                <div className="font-semibold text-[#F0B000] tracking-wider uppercase">
+                  {currentHeroMedia.captionTitle}
                 </div>
-                <p className="text-xs sm:text-sm text-[#4F5B6D] mt-1.5 mb-0 leading-relaxed">
-                  {metric.detail}
+                <p className="m-0 text-[#A9C4E8] leading-relaxed">
+                  {currentHeroMedia.captionText}
                 </p>
               </div>
-            ))}
-          </div>
-          <p className="text-[13px] text-[#4F5B6D] text-center mt-5 mb-0">
-            Sources: The Hindu BusinessLine, Alton Aviation Consultancy, Crisil Ratings, Aircraft Commerce.
-          </p>
-        </div>
-      </section>
-
-      {/* REGULATORY & FLEET CREDIBILITY BAR (inspired by MRO & enterprise consulting standards) */}
-      <section className="bg-white border-y border-[#D5DFEA]">
-        <div
-          data-aos="fade-up"
-          className="max-w-[1240px] mx-auto px-5 sm:px-8 py-6 flex flex-wrap items-center justify-between gap-4"
-        >
-          <span className="text-xs font-semibold tracking-[2px] uppercase text-[#2B5C9E]">
-            AIRWORTHINESS &amp; FLEET ALIGNMENT
-          </span>
-          <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold text-[#0B2545]">
-            {[
-              "FAA / EASA / DGCA Standards",
-              "CFM56 • LEAP • V2500",
-              "GE90 • GEnx • Trent • CF6",
-              "Airbus A320 / A330 / A380",
-              "Boeing 737 / 777 / 787",
-              "ATR / CRJ / Business Jets",
-            ].map((badge) => (
-              <span
-                key={badge}
-                className="px-3 py-1.5 rounded bg-[#F5F8FC] border border-[#D5DFEA]"
-              >
-                {badge}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CONSULTANCY + EXECUTION DUAL-TRACK HIGHLIGHT */}
-      <section className="bg-[#F5F8FC] py-16 border-b border-[#E6EDF5]">
-        <div className="max-w-[1240px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-5" data-aos="fade-right">
-            <div className="tri-accent" />
-            <div className="text-[13px] tracking-[3px] font-semibold text-[#2B5C9E] uppercase mb-2">
-              INTEGRATED CAPABILITY MODEL
-            </div>
-            <h2 className="font-display text-3xl sm:text-[36px] font-semibold leading-tight mb-4">
-              Advisory precision paired with on-wing execution
-            </h2>
-            <p className="text-[16px] leading-relaxed text-[#3F4A5A] mb-6">
-              Combining commercial aviation advisory with hands-on MRO engineering, GNAT Aviation bridges strategic lease asset governance and rapid field troubleshooting across India, the Middle East, Europe, and North America.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href="/about/"
-                className="inline-flex items-center gap-2 bg-[#0B2545] hover:bg-[#12386B] text-white px-5 py-2.5 rounded font-semibold text-sm transition-colors"
-              >
-                <span>About GNAT Aviation</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/why-gnat/"
-                className="inline-flex items-center gap-2 bg-white hover:bg-[#E6EDF5] text-[#0B2545] border border-[#B8C7D9] px-5 py-2.5 rounded font-semibold text-sm transition-colors"
-              >
-                <span>Why choose GNAT</span>
-              </Link>
-            </div>
-          </div>
-
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5" data-aos="fade-left">
-            <div className="bg-white rounded-md p-6 border border-[#D5DFEA] border-t-4 border-t-[#0B2545] shadow-sm">
-              <div className="text-xs font-semibold tracking-wider text-[#2B5C9E] uppercase mb-2">
-                01 • STRATEGIC ADVISORY
-              </div>
-              <h3 className="font-display text-xl font-semibold mb-2">
-                Asset Governance &amp; Cost Design
-              </h3>
-              <p className="text-sm leading-relaxed text-[#3F4A5A] mb-4">
-                Back-to-birth LLP verification, shop visit cost forecasting, PMA/DER repair-vs-replace modeling, and lessor redelivery workscope negotiation.
-              </p>
-              <Link
-                href="/services/asset-management/"
-                className="inline-flex items-center gap-1 text-sm font-semibold text-[#0B2545] hover:text-[#1F5FAD]"
-              >
-                <span>Explore Asset Management</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-
-            <div className="bg-white rounded-md p-6 border border-[#D5DFEA] border-t-4 border-t-[#F0B000] shadow-sm">
-              <div className="text-xs font-semibold tracking-wider text-[#2B5C9E] uppercase mb-2">
-                02 • TECHNICAL EXECUTION
-              </div>
-              <h3 className="font-display text-xl font-semibold mb-2">
-                Field Engineering &amp; Shop Surveillance
-              </h3>
-              <p className="text-sm leading-relaxed text-[#3F4A5A] mb-4">
-                24/7 AOG borescope mobilization, on-wing repairs, QEC engine changes, global MRO shop representation, and executive charter support.
-              </p>
-              <Link
-                href="/services/on-wing-aog/"
-                className="inline-flex items-center gap-1 text-sm font-semibold text-[#0B2545] hover:text-[#1F5FAD]"
-              >
-                <span>Explore On-Wing &amp; AOG</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
             </div>
           </div>
         </div>
       </section>
 
       {/* MULTI-PAGE NAVIGATION DIRECTORY (#FFFFFF) */}
-      <section className="bg-white py-20">
+      <section className="bg-white py-20 border-t border-[#E6EDF5]">
         <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
-          <div data-aos="fade-up" className="max-w-[760px] mb-12">
+          <div data-aos="fade-up" className="max-w-[780px] mb-12">
             <div className="tri-accent" />
             <div className="inline-flex items-center gap-2 text-[13px] tracking-[3px] font-semibold text-[#2B5C9E] mb-3 uppercase">
               <Compass className="w-4 h-4 text-[#0B2545]" />
-              <span>EXECUTIVE OVERVIEW</span>
+              <span>INTEGRATED SOLUTIONS OVERVIEW</span>
             </div>
             <h2 className="font-display text-3xl sm:text-[40px] leading-tight tracking-tight font-semibold mb-4">
               Explore every division of GNAT Aviation
             </h2>
-            <p className="text-[18px] leading-relaxed text-[#3F4A5A] m-0">
-              Navigate directly to our dedicated company, services, engine platform, market insight, and dispatch pages.
+            <p className="text-[17px] leading-relaxed text-[#3F4A5A] m-0">
+              Navigate directly to our dedicated company profile, 10 service &amp; capability pillars, parts trading desk, project experience, operations gallery, partnerships, and engineering desk.
             </p>
           </div>
 
@@ -470,8 +342,8 @@ export default function HomePage() {
                   key={item.href}
                   href={item.href}
                   data-aos="fade-up"
-                  data-aos-delay={idx * 75}
-                  className="group bg-[#F5F8FC] hover:bg-white rounded-md p-7 border border-[#D5DFEA] border-t-[5px] border-t-[#0B2545] hover:shadow-lg transition-all flex flex-col justify-between"
+                  data-aos-delay={(idx % 4) * 65}
+                  className="group bg-[#F5F8FC] hover:bg-white rounded-md p-6 border border-[#D5DFEA] border-t-[5px] border-t-[#0B2545] hover:shadow-lg transition-all flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
@@ -482,10 +354,10 @@ export default function HomePage() {
                         <Icon className="w-5 h-5" />
                       </span>
                     </div>
-                    <h3 className="font-display text-2xl font-semibold text-[#0F1A2B] mb-2.5">
+                    <h3 className="font-display text-xl font-semibold text-[#0F1A2B] mb-2">
                       {item.title}
                     </h3>
-                    <p className="text-[15px] leading-relaxed text-[#3F4A5A] mb-6">
+                    <p className="text-[14.5px] leading-relaxed text-[#3F4A5A] mb-5">
                       {item.description}
                     </p>
                   </div>
@@ -500,57 +372,192 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* FEATURED SERVICE DIVISIONS (#F5F8FC) */}
+      {/* 10 SERVICES & CAPABILITIES OVERVIEW (#F5F8FC) */}
       <section className="bg-[#F5F8FC] py-20 border-t border-[#E6EDF5]">
         <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
           <div data-aos="fade-up" className="mb-12">
             <div className="tri-accent" />
             <div className="text-[13px] tracking-[3px] font-semibold text-[#2B5C9E] mb-3 uppercase">
-              SPECIALIZED ENGINE SERVICES
+              SERVICES &amp; CAPABILITIES
             </div>
             <div className="flex flex-wrap items-end justify-between gap-4">
-              <h2 className="font-display text-3xl sm:text-[40px] leading-tight tracking-tight max-w-[720px] font-semibold">
-                Engine support from the wing to the shop floor
-              </h2>
+              <div className="max-w-[760px]">
+                <h2 className="font-display text-3xl sm:text-[40px] leading-tight tracking-tight font-semibold mb-3">
+                  Integrated aviation engineering from aircraft to tooling
+                </h2>
+                <p className="text-[16px] leading-relaxed text-[#3F4A5A] m-0">
+                  Ten structured service pillars spanning technical inspections, parts trading, asset recovery, MRO oversight, infrastructure development, and precision tooling.
+                </p>
+              </div>
               <Link
                 href="/services/"
-                className="inline-flex items-center gap-1.5 font-semibold text-[#0B2545] hover:text-[#1F5FAD] transition-colors"
+                className="inline-flex items-center gap-2 bg-[#0B2545] hover:bg-[#12386B] text-white px-5 py-3 rounded-lg font-semibold text-sm transition-colors shadow-sm"
               >
-                <span>All 5 service pages</span>
+                <span>View all capabilities</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5">
-            {SERVICES.map((svc, idx) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {CAPABILITIES_CATALOG.slice(0, 9).map((cap, idx) => (
               <Link
-                key={svc.id}
-                href={svc.href}
+                key={cap.id}
+                href={cap.detailHref || `/services/#${cap.id}`}
                 data-aos="fade-up"
-                data-aos-delay={idx * 75}
-                className="group bg-white border border-[#D5DFEA] border-t-4 border-t-[#0B2545] rounded-md overflow-hidden flex flex-col shadow-sm hover:shadow-md transition-all"
+                data-aos-delay={(idx % 3) * 65}
+                className="group bg-white border border-[#D5DFEA] border-t-4 border-t-[#0B2545] rounded-lg overflow-hidden flex flex-col shadow-xs hover:shadow-md transition-all"
               >
                 <SkeletonImage
-                  src={svc.image}
-                  alt={svc.imageAlt}
-                  wrapperClassName="w-full h-[155px]"
+                  src={cap.image}
+                  alt={cap.imageAlt}
+                  wrapperClassName="w-full h-[175px]"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="p-5 flex flex-col gap-2 flex-1">
-                  <div className="text-[11px] font-semibold tracking-wider text-[#2B5C9E] uppercase">
-                    0{idx + 1} • DIVISION
+                <div className="p-6 flex flex-col flex-1">
+                  <div className="text-[11px] font-semibold tracking-[2px] text-[#2B5C9E] uppercase mb-1.5">
+                    CAPABILITY {cap.number}
                   </div>
-                  <h3 className="font-display text-lg leading-snug font-semibold text-[#0F1A2B]">
-                    {svc.shortTitle}
+                  <h3 className="font-display text-xl leading-snug font-semibold text-[#0F1A2B] mb-2">
+                    {cap.title}
                   </h3>
-                  <p className="text-[13.5px] leading-relaxed text-[#3F4A5A] flex-1 m-0">
-                    {svc.summary}
+                  <p className="text-[14px] leading-relaxed text-[#3F4A5A] mb-4 flex-1">
+                    {cap.summary}
                   </p>
-                  <span className="inline-flex items-center gap-1 font-semibold text-sm text-[#0B2545] pt-2 group-hover:text-[#1F5FAD]">
-                    <span>Open page</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                  <ul className="space-y-1.5 text-[13px] text-[#3F4A5A] border-t border-[#E6EDF5] pt-3 mb-4 p-0 list-none">
+                    {cap.capabilities.slice(0, 3).map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#0B2545] shrink-0 mt-0.5" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-sm text-[#0B2545] group-hover:text-[#1F5FAD]">
+                    <span>View {cap.capabilities.length} capabilities</span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                   </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          <div
+            data-aos="fade-up"
+            className="mt-8 bg-white rounded-xl border border-[#D5DFEA] p-6 sm:p-7 flex flex-wrap items-center justify-between gap-4"
+          >
+            <div>
+              <div className="text-xs font-semibold tracking-[2px] text-[#2B5C9E] uppercase mb-1">
+                CAPABILITY 10 • BESPOKE MANDATES
+              </div>
+              <h3 className="font-display text-xl font-semibold text-[#0F1A2B] m-0">
+                Other Services &amp; Customised Aviation Consulting
+              </h3>
+              <p className="text-sm text-[#4F5B6D] mt-1 mb-0">
+                Need specialized technical due diligence, ad-hoc regulatory coordination, or a tailored aviation mandate?
+              </p>
+            </div>
+            <Link
+              href="/contact/?service=Other+Services"
+              className="inline-flex items-center gap-2 bg-[#F0B000] hover:bg-[#dfa400] text-[#0B2545] px-5 py-3 rounded font-semibold text-sm transition-colors"
+            >
+              <span>Discuss a Custom Scope</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* CONNECTING EXPERTISE SHOWCASE SECTION (#07172D DARK EXECUTIVE CALLOUT - Row 9) */}
+      <section className="bg-hero-aerospace text-white py-20 border-t border-[#12386B]">
+        <div className="max-w-[1240px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="lg:col-span-6" data-aos="fade-right">
+            <div className="flex items-center gap-2.5 mb-3">
+              <span className="w-7 h-[2px] bg-[#F0B000]" />
+              <span className="text-xs tracking-[3px] font-semibold text-[#F0B000] uppercase">
+                GLOBAL AVIATION CAPABILITY
+              </span>
+            </div>
+            <h2 className="font-display text-3xl sm:text-[40px] leading-tight tracking-tight text-white font-semibold mb-4">
+              Connecting Expertise. Simplifying Aviation.
+            </h2>
+            <p className="text-[16px] sm:text-[17px] leading-relaxed text-[#DCE6F2] mb-7">
+              Bringing together technical expertise, commercial capabilities and global industry resources to address complex aviation requirements across aircraft, aero engines, parts trading, asset management and engineering solutions.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/services/"
+                className="inline-flex items-center gap-2 bg-[#F0B000] hover:bg-[#dfa400] text-[#0B2545] px-6 py-3.5 rounded-lg font-semibold text-sm transition-colors shadow-md"
+              >
+                <span>Explore Our Capabilities</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/contact/"
+                className="inline-flex items-center gap-2 border border-white/30 bg-white/[0.06] hover:bg-white/15 text-white px-6 py-3.5 rounded-lg font-semibold text-sm transition-colors"
+              >
+                <span>Connect with Us</span>
+              </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6" data-aos="fade-left">
+            <div className="rounded-2xl overflow-hidden border border-white/15 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.45)] bg-[#07172D]">
+              <LazyVideo
+                src="/videos/gnat-aerospace-showcase.mp4"
+                poster="/images/aircraft-teardown-project.jpg"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* OPERATIONS & FIELD GALLERY STRIP (#FFFFFF - Row 10/11) */}
+      <section className="bg-white py-20 border-t border-[#E6EDF5]">
+        <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
+          <div data-aos="fade-up" className="mb-10 flex flex-wrap items-end justify-between gap-4">
+            <div className="max-w-[720px]">
+              <div className="tri-accent" />
+              <div className="text-[13px] tracking-[3px] font-semibold text-[#2B5C9E] mb-2 uppercase">
+                OPERATIONS GALLERY
+              </div>
+              <h2 className="font-display text-3xl sm:text-[36px] font-semibold mb-2">
+                Teardowns, parts trading, borescopes &amp; MRO hangars
+              </h2>
+              <p className="text-[15.5px] text-[#3F4A5A] m-0">
+                Visual highlights from our engineering, asset recovery, serviceable material, and MRO oversight engagements.
+              </p>
+            </div>
+            <Link
+              href="/gallery/"
+              className="inline-flex items-center gap-2 bg-[#0B2545] hover:bg-[#12386B] text-white px-5 py-3 rounded-lg font-semibold text-sm transition-colors"
+            >
+              <span>Open Full Gallery</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {GALLERY_ITEMS.slice(0, 4).map((item, idx) => (
+              <Link
+                key={item.id}
+                href="/gallery/"
+                data-aos="fade-up"
+                data-aos-delay={idx * 60}
+                className="group bg-[#F5F8FC] rounded-xl border border-[#D5DFEA] overflow-hidden hover:border-[#0B2545] hover:shadow-md transition-all flex flex-col"
+              >
+                <SkeletonImage
+                  src={item.image}
+                  alt={item.title}
+                  wrapperClassName="w-full h-[180px]"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="p-4">
+                  <div className="text-[11px] font-semibold tracking-wider text-[#2B5C9E] uppercase">
+                    {item.category}
+                  </div>
+                  <div className="font-display text-base font-semibold text-[#0F1A2B] mt-1 leading-snug">
+                    {item.title}
+                  </div>
                 </div>
               </Link>
             ))}
@@ -558,56 +565,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* FEATURED OPERATIONS VIDEO SHOWCASE (#FFFFFF) */}
-      <section className="bg-white py-20 border-t border-[#E6EDF5]">
-        <div className="max-w-[1240px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div className="lg:col-span-5" data-aos="fade-right">
-            <div className="tri-accent" />
-            <div className="text-[13px] tracking-[3px] font-semibold text-[#2B5C9E] mb-3 uppercase">
-              GNAT AVIATION IN MOTION
-            </div>
-            <h2 className="font-display text-3xl sm:text-[38px] leading-tight tracking-tight font-semibold mb-4">
-              Engine consultancy from hangar floor to global fleet
-            </h2>
-            <p className="text-[17px] leading-relaxed text-[#3F4A5A] mb-6">
-              See how our engineering teams bridge high-bypass propulsion inspection, PMA/DER repair strategy, lease redelivery governance, and 24/7 AOG response across India, Dubai, Europe, and North America.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href="/engine-coverage/"
-                className="inline-flex items-center gap-2 bg-[#0B2545] hover:bg-[#12386B] text-white px-6 py-3 rounded-lg font-semibold text-sm transition-colors shadow-sm"
-              >
-                <span>Explore Engine Coverage</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/contact/"
-                className="inline-flex items-center gap-2 bg-[#F5F8FC] hover:bg-[#E6EDF5] text-[#0B2545] border border-[#B8C7D9] px-5 py-3 rounded-lg font-semibold text-sm transition-colors"
-              >
-                <span>Schedule Briefing</span>
-              </Link>
-            </div>
-          </div>
-
-          <div className="lg:col-span-7" data-aos="fade-left">
-            <div className="rounded-2xl overflow-hidden border border-[#D5DFEA] shadow-[0_20px_50px_-12px_rgba(11,37,69,0.2)] bg-[#07172D]">
-              <LazyVideo
-                src="/videos/gnat-aerospace-showcase.mp4"
-                poster="/images/engine-cutaway-3d.jpg"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CUSTOMERS & INDUSTRY ASSOCIATIONS SPOTLIGHT (#F5F8FC) */}
+      {/* CUSTOMERS & INDUSTRY ASSOCIATIONS MARQUEE (#F5F8FC) */}
       <section className="bg-[#F5F8FC] py-20 border-t border-[#E6EDF5]">
         <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
           <div data-aos="fade-up" className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-[740px]">
               <div className="tri-accent" />
               <div className="text-[13px] tracking-[3px] font-semibold text-[#2B5C9E] mb-3 uppercase">
-                CUSTOMERS &amp; INDUSTRY ASSOCIATIONS
+                OUR PARTNERSHIPS &amp; ASSOCIATIONS
               </div>
               <h2 className="font-display text-3xl sm:text-[38px] leading-tight tracking-tight font-semibold mb-3">
                 Our work across the aviation industry

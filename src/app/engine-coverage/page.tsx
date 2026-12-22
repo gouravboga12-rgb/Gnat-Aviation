@@ -181,10 +181,10 @@ export default function EngineCoveragePage() {
       </section>
 
       <ContinueExploring
-        heading="Why Airlines & Lessors Choose GNAT Aviation"
-        description="See how our Hyderabad operational hub, lessor-focused oversight, and repair engineering reduce engine lifecycle costs."
-        primaryLabel="Explore Why GNAT"
-        primaryHref="/why-gnat/"
+        heading="About GNAT Aviation & Why Operators Choose Us"
+        description="See how our Hyderabad operational hub, lessor-focused oversight, and repair engineering reduce aircraft and engine lifecycle costs."
+        primaryLabel="Explore About Us"
+        primaryHref="/about/"
         secondaryLabel="View all services"
         secondaryHref="/services/"
       />

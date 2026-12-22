@@ -3,43 +3,62 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ChevronDown, Menu, Phone, X, ArrowRight } from "lucide-react";
-import { SERVICES, SITE_INFO } from "@/data/aviationData";
+import { ChevronDown, Mail, Menu, X } from "lucide-react";
+import { CAPABILITIES_CATALOG, SITE_INFO } from "@/data/aviationData";
 
-const MAIN_LINKS = [
+interface NavItem {
+  href: string;
+  label: string;
+  dropdownType?: "services" | "projects";
+}
+
+const MAIN_LINKS: NavItem[] = [
   { href: "/", label: "Home" },
   { href: "/about/", label: "About Us" },
-  { href: "/services/", label: "Services", hasDropdown: true },
-  { href: "/engine-coverage/", label: "Engine Coverage" },
-  { href: "/clients/", label: "Clients" },
-  { href: "/why-gnat/", label: "Why GNAT" },
-  { href: "/insights/", label: "Insights" },
-  { href: "/contact/", label: "Contact" },
+  { href: "/services/", label: "Services & Capabilities", dropdownType: "services" },
+  { href: "/parts-trading/", label: "Parts Trading" },
+  { href: "/projects/", label: "Projects", dropdownType: "projects" },
+  { href: "/contact/", label: "Contact Us" },
+];
+
+const HEADER_ENQUIRY_ACTIONS = [
+  { href: "/contact/?type=Enquiry", label: "Submit an Enquiry" },
+  { href: "/contact/?type=Parts+Enquiry", label: "Parts Enquiry" },
+  { href: "/contact/?type=Support", label: "Request Support" },
 ];
 
 export default function Header() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<"services" | "projects" | null>(
+    null
+  );
   const [pendingHref, setPendingHref] = useState<string | null>(null);
 
-  // Close menus & clear optimistic active highlight once navigation commits
   useEffect(() => {
     setMobileOpen(false);
-    setServicesOpen(false);
+    setOpenDropdown(null);
     setPendingHref(null);
   }, [pathname]);
 
-  const isActive = (href: string) => {
+  const isActive = (href: string, dropdownType?: "services" | "projects") => {
     const current = pendingHref ?? pathname;
     if (href === "/") return current === "/" || current === "";
+    if (dropdownType === "projects") {
+      return (
+        current?.startsWith("/projects") ||
+        current?.startsWith("/gallery") ||
+        current?.startsWith("/clients") ||
+        current?.startsWith("/insights")
+      );
+    }
     return current?.startsWith(href.replace(/\/$/, ""));
   };
 
   return (
     <header className="sticky top-0 z-50 bg-white/98 backdrop-blur-md border-b border-[#E2EAF4] shadow-[0_2px_14px_rgba(11,37,69,0.06)]">
       <div className="tri-bar" />
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-8 py-3 flex items-center justify-between gap-3">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 xl:px-8 py-3 flex items-center justify-between gap-3">
         <Link
           href="/"
           className="flex items-center shrink-0 focus:outline-none"
@@ -48,30 +67,30 @@ export default function Header() {
           <img
             src="/images/gnat-logo.png"
             alt="GNAT Aviation"
-            className="h-12 sm:h-[60px] w-auto block"
+            className="h-11 sm:h-14 w-auto block"
           />
         </Link>
 
         {/* Desktop Nav */}
         <nav
           aria-label="Main navigation"
-          className="hidden lg:flex items-center gap-4 xl:gap-5 text-[14px] xl:text-[15px] font-semibold"
+          className="hidden lg:flex items-center gap-3.5 xl:gap-5 text-[13.5px] xl:text-[14.5px] font-semibold"
         >
           {MAIN_LINKS.map((link) => {
-            const active = isActive(link.href);
-            if (link.hasDropdown) {
+            const active = isActive(link.href, link.dropdownType);
+            if (link.dropdownType === "services") {
               return (
                 <div
                   key={link.href}
                   className="relative"
-                  onMouseEnter={() => setServicesOpen(true)}
-                  onMouseLeave={() => setServicesOpen(false)}
+                  onMouseEnter={() => setOpenDropdown("services")}
+                  onMouseLeave={() => setOpenDropdown(null)}
                 >
                   <Link
                     href={link.href}
                     onClick={() => {
                       setPendingHref(link.href);
-                      setServicesOpen(false);
+                      setOpenDropdown(null);
                     }}
                     className={`relative inline-flex items-center gap-1 py-2 whitespace-nowrap transition-colors ${
                       active
@@ -82,7 +101,7 @@ export default function Header() {
                     <span>{link.label}</span>
                     <ChevronDown
                       className={`w-4 h-4 transition-transform duration-150 ${
-                        servicesOpen ? "rotate-180" : ""
+                        openDropdown === "services" ? "rotate-180" : ""
                       }`}
                     />
                     {active && (
@@ -91,34 +110,99 @@ export default function Header() {
                   </Link>
 
                   <div
-                    className={`absolute left-0 top-full pt-1 w-72 z-50 transition-all duration-150 ${
-                      servicesOpen
+                    className={`absolute left-0 top-full pt-1 w-80 z-50 transition-all duration-150 ${
+                      openDropdown === "services"
+                        ? "opacity-100 visible translate-y-0"
+                        : "opacity-0 invisible -translate-y-1 pointer-events-none"
+                    }`}
+                  >
+                    <div className="bg-white rounded-md border border-[#D5DFEA] shadow-xl py-2 overflow-hidden max-h-[75vh] overflow-y-auto">
+                      <Link
+                        href="/services/"
+                        onClick={() => setOpenDropdown(null)}
+                        className="block px-4 py-2.5 text-sm font-semibold text-[#0B2545] bg-[#F5F8FC] border-b border-[#E6EDF5] hover:bg-[#E6EDF5]"
+                      >
+                        All 10 Service &amp; Capability Areas
+                      </Link>
+                      {CAPABILITIES_CATALOG.map((cap) => (
+                        <Link
+                          key={cap.id}
+                          href={cap.detailHref || `/services/#${cap.id}`}
+                          onClick={() => setOpenDropdown(null)}
+                          className="block px-4 py-2 text-[13px] text-[#3F4A5A] hover:bg-[#F5F8FC] hover:text-[#0B2545] transition-colors"
+                        >
+                          <span className="text-[#2B5C9E] font-mono mr-1.5">
+                            {cap.number}.
+                          </span>
+                          {cap.title}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              );
+            }
+
+            if (link.dropdownType === "projects") {
+              return (
+                <div
+                  key={link.href}
+                  className="relative"
+                  onMouseEnter={() => setOpenDropdown("projects")}
+                  onMouseLeave={() => setOpenDropdown(null)}
+                >
+                  <Link
+                    href={link.href}
+                    onClick={() => {
+                      setPendingHref(link.href);
+                      setOpenDropdown(null);
+                    }}
+                    className={`relative inline-flex items-center gap-1 py-2 whitespace-nowrap transition-colors ${
+                      active
+                        ? "text-[#0B2545]"
+                        : "text-[#3F4A5A] hover:text-[#0B2545]"
+                    }`}
+                  >
+                    <span>{link.label}</span>
+                    <ChevronDown
+                      className={`w-4 h-4 transition-transform duration-150 ${
+                        openDropdown === "projects" ? "rotate-180" : ""
+                      }`}
+                    />
+                    {active && (
+                      <span className="absolute left-0 right-0 bottom-0.5 h-[2.5px] rounded-full bg-[#F0B000]" />
+                    )}
+                  </Link>
+
+                  <div
+                    className={`absolute left-0 top-full pt-1 w-64 z-50 transition-all duration-150 ${
+                      openDropdown === "projects"
                         ? "opacity-100 visible translate-y-0"
                         : "opacity-0 invisible -translate-y-1 pointer-events-none"
                     }`}
                   >
                     <div className="bg-white rounded-md border border-[#D5DFEA] shadow-xl py-2 overflow-hidden">
                       <Link
-                        href="/services/"
-                        onClick={() => setServicesOpen(false)}
+                        href="/projects/"
+                        onClick={() => setOpenDropdown(null)}
                         className="block px-4 py-2.5 text-sm font-semibold text-[#0B2545] bg-[#F5F8FC] border-b border-[#E6EDF5] hover:bg-[#E6EDF5]"
                       >
-                        All Services Overview
+                        Previous Projects (11)
                       </Link>
-                      {SERVICES.map((svc) => (
-                        <Link
-                          key={svc.id}
-                          href={svc.href}
-                          onClick={() => setServicesOpen(false)}
-                          className={`block px-4 py-2.5 text-sm transition-colors ${
-                            pathname?.startsWith(svc.href.replace(/\/$/, ""))
-                              ? "bg-[#E6EDF5] font-semibold text-[#0B2545]"
-                              : "text-[#3F4A5A] hover:bg-[#F5F8FC] hover:text-[#0B2545]"
-                          }`}
-                        >
-                          {svc.shortTitle}
-                        </Link>
-                      ))}
+                      <Link
+                        href="/gallery/"
+                        onClick={() => setOpenDropdown(null)}
+                        className="block px-4 py-2.5 text-sm text-[#3F4A5A] hover:bg-[#F5F8FC] hover:text-[#0B2545]"
+                      >
+                        Operations &amp; MRO Gallery
+                      </Link>
+                      <Link
+                        href="/clients/"
+                        onClick={() => setOpenDropdown(null)}
+                        className="block px-4 py-2.5 text-sm text-[#3F4A5A] hover:bg-[#F5F8FC] hover:text-[#0B2545]"
+                      >
+                        Our Partnerships &amp; Clients
+                      </Link>
                     </div>
                   </div>
                 </div>
@@ -145,25 +229,23 @@ export default function Header() {
           })}
         </nav>
 
-        {/* Desktop Actions */}
-        <div className="hidden md:flex items-center gap-4 shrink-0">
-          <a
-            href={SITE_INFO.phoneHref}
-            className="hidden xl:inline-flex items-center gap-2 text-[#0B2545] font-semibold text-[15px] hover:text-[#1F5FAD] transition-colors whitespace-nowrap"
-            title="24/7 AOG Assistance"
-          >
-            <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[#E6EDF5] text-[#0B2545]">
-              <Phone className="w-3.5 h-3.5" />
-            </span>
-            <span>{SITE_INFO.phone}</span>
-          </a>
-          <Link
-            href="/contact/"
-            className="inline-flex items-center gap-2 bg-[#0B2545] hover:bg-[#12386B] text-white px-4 xl:px-5 py-2.5 rounded font-semibold text-[14px] xl:text-[15px] transition-colors shadow-sm whitespace-nowrap"
-          >
-            <span>Request a quote</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+        {/* Desktop Quick Action Pills (Row 8: Submit an Enquiry | Parts Enquiry | Request Support) */}
+        <div className="hidden md:flex items-center gap-1.5 shrink-0">
+          {HEADER_ENQUIRY_ACTIONS.map((action, idx) => (
+            <Link
+              key={action.href}
+              href={action.href}
+              className={`px-2.5 xl:px-3 py-2 rounded font-semibold text-[12px] xl:text-[12.5px] transition-colors whitespace-nowrap ${
+                idx === 1
+                  ? "hidden xl:inline-flex bg-[#0B2545] hover:bg-[#12386B] text-white shadow-xs"
+                  : idx === 2
+                  ? "hidden xl:inline-flex bg-[#F0B000] hover:bg-[#dfa400] text-[#0B2545] shadow-xs"
+                  : "inline-flex bg-[#0B2545] hover:bg-[#12386B] text-white shadow-xs"
+              }`}
+            >
+              {action.label}
+            </Link>
+          ))}
         </div>
 
         {/* Mobile Menu Button */}
@@ -182,13 +264,13 @@ export default function Header() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden bg-white border-b border-[#D5DFEA] shadow-lg max-h-[80vh] overflow-y-auto">
+        <div className="lg:hidden bg-white border-b border-[#D5DFEA] shadow-lg max-h-[82vh] overflow-y-auto">
           <nav
             aria-label="Mobile navigation"
-            className="max-w-[1240px] mx-auto px-5 py-4 flex flex-col gap-1.5"
+            className="max-w-[1280px] mx-auto px-5 py-4 flex flex-col gap-1.5"
           >
             {MAIN_LINKS.map((link) => {
-              const active = isActive(link.href);
+              const active = isActive(link.href, link.dropdownType);
               return (
                 <div key={link.href}>
                   <Link
@@ -201,36 +283,49 @@ export default function Header() {
                   >
                     {link.label}
                   </Link>
-                  {link.hasDropdown && (
+                  {link.dropdownType === "projects" && (
                     <div className="pl-4 mt-1 mb-2 space-y-1 border-l-2 border-[#D5DFEA] ml-3">
-                      {SERVICES.map((svc) => (
-                        <Link
-                          key={svc.id}
-                          href={svc.href}
-                          className="block px-3 py-1.5 text-sm text-[#4F5B6D] hover:text-[#0B2545]"
-                        >
-                          {svc.shortTitle}
-                        </Link>
-                      ))}
+                      <Link
+                        href="/gallery/"
+                        className="block px-3 py-1.5 text-sm text-[#4F5B6D] hover:text-[#0B2545]"
+                      >
+                        Operations &amp; MRO Gallery
+                      </Link>
+                      <Link
+                        href="/clients/"
+                        className="block px-3 py-1.5 text-sm text-[#4F5B6D] hover:text-[#0B2545]"
+                      >
+                        Our Partnerships &amp; Clients
+                      </Link>
                     </div>
                   )}
                 </div>
               );
             })}
-            <div className="pt-3 mt-2 border-t border-[#D5DFEA] flex flex-col gap-3">
+
+            <div className="pt-3 mt-2 border-t border-[#D5DFEA] flex flex-col gap-2.5">
               <a
-                href={SITE_INFO.phoneHref}
-                className="inline-flex items-center gap-2 px-3 py-2 font-semibold text-[#0B2545]"
+                href={SITE_INFO.emailHref}
+                className="inline-flex items-center gap-2 px-3 py-1.5 font-semibold text-sm text-[#0B2545]"
               >
-                <Phone className="w-4 h-4 text-[#F0B000]" />
-                <span>24/7 AOG: {SITE_INFO.phone}</span>
+                <Mail className="w-4 h-4 text-[#F0B000]" />
+                <span>{SITE_INFO.email}</span>
               </a>
-              <Link
-                href="/contact/"
-                className="bg-[#0B2545] text-white text-center py-3 rounded font-semibold"
-              >
-                Request a quote
-              </Link>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                {HEADER_ENQUIRY_ACTIONS.map((action, idx) => (
+                  <Link
+                    key={action.href}
+                    href={action.href}
+                    className={`text-center py-2.5 px-3 rounded font-semibold text-sm ${
+                      idx === 2
+                        ? "bg-[#F0B000] text-[#0B2545]"
+                        : "bg-[#0B2545] text-white"
+                    }`}
+                  >
+                    {action.label}
+                  </Link>
+                ))}
+              </div>
             </div>
           </nav>
         </div>

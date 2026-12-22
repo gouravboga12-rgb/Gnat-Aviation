@@ -46,14 +46,6 @@ const HUBS: HubNode[] = [
     lon: -86.1,
     role: "FAA-PMA & DER Repair Engineering, Material Sourcing & Shop Representation",
   },
-  {
-    id: "can",
-    name: "Canada",
-    region: "North America",
-    lat: 45.4,
-    lon: -73.6,
-    role: "Regional Turboprop (PW100 / PT6) & Executive Jet Engineering Support",
-  },
 ];
 
 function latLonToVec3(lat: number, lon: number, radius: number) {
