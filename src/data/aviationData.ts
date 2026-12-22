@@ -141,8 +141,8 @@ export const CAPABILITIES_CATALOG: CapabilityPillar[] = [
     shortTitle: "Aircraft Technical Services",
     summary:
       "End-to-end aircraft pre-purchase inspections, physical condition audits, records due diligence, acceptance support, and refurbishment oversight.",
-    image: "/images/charter-mro-hangar.jpg",
-    imageAlt: "Commercial aircraft undergoing technical inspection inside an MRO hangar",
+    image: "/images/aircraft-technical-ppi.jpg",
+    imageAlt: "Licensed aviation engineers conducting an aircraft pre-purchase physical inspection inside a hangar",
     detailHref: "/services/lease-return/",
     capabilities: [
       "Aircraft pre-purchase inspections (PPI)",
@@ -233,8 +233,8 @@ export const CAPABILITIES_CATALOG: CapabilityPillar[] = [
     shortTitle: "MRO Management & Support",
     summary:
       "Shop visit management, MRO vendor qualification, repair scope optimisation, alternate approved repair solutions, and TAT/cost control.",
-    image: "/images/borescope-engineer.jpg",
-    imageAlt: "Aviation engineer conducting MRO technical surveillance in hangar",
+    image: "/images/mro-shop-surveillance.jpg",
+    imageAlt: "Engineers inspecting an open turbine core on a steel overhaul stand inside an MRO shop",
     detailHref: "/services/lifecycle-repair/",
     capabilities: [
       "Aircraft and engine maintenance management",
@@ -257,8 +257,8 @@ export const CAPABILITIES_CATALOG: CapabilityPillar[] = [
     shortTitle: "Engineering & Project Management",
     summary:
       "Feasibility evaluations, engineering planning, technical specifications, equipment procurement, regulatory coordination, and strategic execution.",
-    image: "/images/hero-aviation-bg.jpg",
-    imageAlt: "Twilight MRO hangar aviation engineering operations",
+    image: "/images/engineering-project-management.jpg",
+    imageAlt: "Aerospace engineers reviewing aircraft CAD drawings and technical project schedules overlooking a hangar",
     detailHref: "/projects/",
     capabilities: [
       "Aviation project feasibility assessments",
@@ -302,8 +302,8 @@ export const CAPABILITIES_CATALOG: CapabilityPillar[] = [
     shortTitle: "Capability & Infrastructure",
     summary:
       "Turnkey aircraft & aero engine MRO facility development, test cell planning, training infrastructure, and regulatory approval readiness.",
-    image: "/images/precision-tooling-gse.jpg",
-    imageAlt: "MRO facility equipment and aerospace infrastructure development",
+    image: "/images/infrastructure-development.jpg",
+    imageAlt: "Expansive MRO hangar and acoustic test-cell aviation infrastructure facility",
     capabilities: [
       "Aircraft MRO facility development",
       "Aero engine MRO facility development",
@@ -352,8 +352,8 @@ export const CAPABILITIES_CATALOG: CapabilityPillar[] = [
     shortTitle: "Other Services",
     summary:
       "Bespoke advisory, custom technical consulting, and specialized aviation support tailored to unique fleet and regulatory mandates.",
-    image: "/images/aircraft-teardown-project.jpg",
-    imageAlt: "Tailored aviation consultancy and technical support operations",
+    image: "/images/bespoke-aviation-advisory.jpg",
+    imageAlt: "Senior aviation engineering consultants walking a commercial aircraft ramp for fleet advisory",
     detailHref: "/contact/?service=Other+Services",
     capabilities: [
       "Custom aviation technical & commercial advisory",

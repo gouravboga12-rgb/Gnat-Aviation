@@ -25,8 +25,8 @@ export default function ServicesOverviewPage() {
         title="Integrated Aviation Engineering & Technical Support Solutions"
         subtitle="Ten comprehensive service pillars spanning aircraft and aero engine technical services, parts trading, asset management, MRO oversight, infrastructure development, and custom tool design & manufacturing."
         breadcrumb="Services & Capabilities"
-        image="/images/aircraft-teardown-project.jpg"
-        imageAlt="Commercial aircraft maintenance, teardown, and MRO engineering hangar"
+        image="/images/hero-aviation-bg.jpg"
+        imageAlt="Commercial aircraft maintenance hangar and twilight ramp operations"
       />
 
       {/* Quick Jump Directory Bar */}
