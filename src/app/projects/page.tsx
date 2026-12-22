@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Clock, FolderKanban, X } from "lucide-react";
 import PageHero from "@/components/PageHero";
+import { DynamicGlobalNetwork3D } from "@/components/Dynamic3D";
 import SkeletonImage from "@/components/SkeletonMedia";
 import ContinueExploring from "@/components/ContinueExploring";
 import CTASection from "@/components/CTASection";
@@ -288,6 +289,27 @@ export default function ProjectsPage() {
           </div>
         </div>
       )}
+
+      {/* Global Project Delivery Footprint (3D Globe) */}
+      <section className="bg-[#EEF3F9] py-16 border-t border-[#DCE5F0]">
+        <div className="max-w-[1240px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-6" data-aos="fade-right">
+            <div className="tri-accent" />
+            <div className="text-xs tracking-[2.5px] font-semibold text-[#2B5C9E] uppercase mb-2">
+              GLOBAL PROJECT FOOTPRINT
+            </div>
+            <h2 className="font-display text-3xl sm:text-[36px] font-semibold mb-4">
+              Multi-Region Fleet, MRO &amp; Teardown Coordination
+            </h2>
+            <p className="text-[16px] leading-relaxed text-[#3F4A5A] mb-0">
+              Our project teams coordinate pre-purchase inspections, aircraft teardowns, borescopes, and engine overhauls across India, Dubai, partner European MRO shops, and the United States.
+            </p>
+          </div>
+          <div className="lg:col-span-6" data-aos="fade-left">
+            <DynamicGlobalNetwork3D />
+          </div>
+        </div>
+      </section>
 
       <ContinueExploring
         heading="Explore Our Visual Operations Gallery & Partnerships"

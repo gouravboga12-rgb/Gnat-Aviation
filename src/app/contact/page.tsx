@@ -10,6 +10,7 @@ import {
   Send,
 } from "lucide-react";
 import PageHero from "@/components/PageHero";
+import { DynamicGlobalNetwork3D } from "@/components/Dynamic3D";
 import { CAPABILITIES_CATALOG, SITE_INFO } from "@/data/aviationData";
 
 export default function ContactPage() {
@@ -424,6 +425,30 @@ export default function ContactPage() {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Interactive 3D Global Engineering Network */}
+      <section className="bg-white py-16 border-t border-[#E6EDF5]">
+        <div className="max-w-[1240px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-6" data-aos="fade-right">
+            <div className="tri-accent" />
+            <div className="text-xs tracking-[2.5px] font-semibold text-[#2B5C9E] uppercase mb-2">
+              GLOBAL CORRIDORS
+            </div>
+            <h2 className="font-display text-3xl sm:text-[36px] font-semibold mb-4">
+              Interactive Global Operations Network
+            </h2>
+            <p className="text-[16px] leading-relaxed text-[#3F4A5A] mb-4">
+              Operate directly with our engineering headquarters in Hyderabad and regional coordination teams in Dubai, Europe MRO hubs, and the United States.
+            </p>
+            <p className="text-sm text-[#4F5B6D] m-0">
+              Drag to rotate the 3D globe or select any station marker inside the viewport to inspect regional capabilities.
+            </p>
+          </div>
+          <div className="lg:col-span-6" data-aos="fade-left">
+            <DynamicGlobalNetwork3D />
           </div>
         </div>
       </section>

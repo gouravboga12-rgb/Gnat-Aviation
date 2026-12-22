@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Wrench } from "lucide-react";
 import PageHero from "@/components/PageHero";
+import {
+  DynamicTurbineAirfoil3D,
+  DynamicTurbofanEngine3D,
+} from "@/components/Dynamic3D";
 import SkeletonImage from "@/components/SkeletonMedia";
 import ContinueExploring from "@/components/ContinueExploring";
 import CTASection from "@/components/CTASection";
@@ -193,6 +197,35 @@ export default function ServicesOverviewPage() {
                 </div>
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Interactive 3D Propulsion & Component Visualization */}
+      <section className="bg-[#07172D] text-white py-16 sm:py-20 border-t border-[#12386B]">
+        <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
+          <div data-aos="fade-up" className="max-w-[760px] mb-10">
+            <div className="flex items-center gap-2.5 mb-3">
+              <span className="w-7 h-[2px] bg-[#F0B000]" />
+              <span className="text-xs tracking-[3px] font-semibold text-[#F0B000] uppercase">
+                INTERACTIVE 3D ENGINEERING LAB
+              </span>
+            </div>
+            <h2 className="font-display text-3xl sm:text-[36px] font-semibold text-white mb-3">
+              Explore Propulsion Architecture &amp; Rotor Assembly Geometry
+            </h2>
+            <p className="text-[16px] leading-relaxed text-[#DCE6F2] m-0">
+              Inspect multi-spool gas-path sections, rotating fan/compressor blades, and high-pressure turbine airfoil assemblies in real-time 3D.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-7" data-aos="fade-right">
+              <DynamicTurbofanEngine3D defaultCutaway />
+            </div>
+            <div className="lg:col-span-5" data-aos="fade-left">
+              <DynamicTurbineAirfoil3D />
+            </div>
           </div>
         </div>
       </section>

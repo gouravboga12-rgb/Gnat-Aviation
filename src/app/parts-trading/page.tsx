@@ -9,6 +9,7 @@ import {
   Truck,
 } from "lucide-react";
 import PageHero from "@/components/PageHero";
+import { DynamicTurbineAirfoil3D } from "@/components/Dynamic3D";
 import SkeletonImage from "@/components/SkeletonMedia";
 import ContinueExploring from "@/components/ContinueExploring";
 import CTASection from "@/components/CTASection";
@@ -180,6 +181,34 @@ export default function PartsTradingPage() {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3D Rotor & Component Inspection Showcase */}
+      <section className="bg-[#F5F8FC] py-16 border-t border-[#E6EDF5]">
+        <div className="max-w-[1240px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-6" data-aos="fade-right">
+            <div className="tri-accent" />
+            <div className="text-xs tracking-[2.5px] font-semibold text-[#2B5C9E] uppercase mb-2">
+              3D ROTOR &amp; COMPONENT METROLOGY
+            </div>
+            <h2 className="font-display text-3xl sm:text-[34px] font-semibold mb-4">
+              Blade-Level Traceability &amp; Serviceable Verification
+            </h2>
+            <p className="text-[16px] leading-relaxed text-[#3F4A5A] mb-5">
+              From single-crystal turbine blades and fan/compressor airfoils to full rotable assemblies and LLP stacks, GNAT Aviation verifies material certification, repair history, and release tags prior to procurement or exchange.
+            </p>
+            <Link
+              href="/contact/?type=Parts+Enquiry&service=Aircraft+%26+Engine+Parts+Trading"
+              className="inline-flex items-center gap-2 bg-[#0B2545] hover:bg-[#12386B] text-white px-6 py-3 rounded font-semibold text-sm transition-colors"
+            >
+              <span>Request Parts Availability</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+          <div className="lg:col-span-6" data-aos="fade-left">
+            <DynamicTurbineAirfoil3D />
           </div>
         </div>
       </section>

@@ -15,6 +15,7 @@ import {
   Wrench,
 } from "lucide-react";
 import LazyVideo from "@/components/LazyVideo";
+import { DynamicTurbofanEngine3D } from "@/components/Dynamic3D";
 import SectorMarqueeShowcase from "@/components/SectorMarqueeShowcase";
 import SkeletonImage from "@/components/SkeletonMedia";
 import CTASection from "@/components/CTASection";
@@ -201,9 +202,9 @@ const HERO_MEDIA_TABS = [
 ];
 
 export default function HomePage() {
-  const [heroTab, setHeroTab] = useState<"teardown" | "parts" | "borescope">(
-    "teardown"
-  );
+  const [heroTab, setHeroTab] = useState<
+    "teardown" | "parts" | "borescope" | "3d"
+  >("teardown");
   const currentHeroMedia =
     HERO_MEDIA_TABS.find((t) => t.id === heroTab) || HERO_MEDIA_TABS[0];
 
@@ -326,7 +327,7 @@ export default function HomePage() {
             data-aos-delay="100"
           >
             <div className="flex justify-center lg:justify-end mb-3">
-              <div className="grid grid-cols-3 lg:inline-flex w-full lg:w-auto items-center gap-1 p-1 rounded-lg bg-[#EEF3F9] lg:bg-[#061428]/90 border border-[#D5DFEA] lg:border-white/15 backdrop-blur-sm">
+              <div className="grid grid-cols-2 sm:grid-cols-4 lg:inline-flex w-full lg:w-auto items-center gap-1 p-1 rounded-lg bg-[#EEF3F9] lg:bg-[#061428]/90 border border-[#D5DFEA] lg:border-white/15 backdrop-blur-sm">
                 {HERO_MEDIA_TABS.map((tab) => (
                   <button
                     key={tab.id}
@@ -342,38 +343,54 @@ export default function HomePage() {
                     <span className="hidden sm:inline">{tab.desktopLabel}</span>
                   </button>
                 ))}
+                <button
+                  type="button"
+                  onClick={() => setHeroTab("3d")}
+                  className={`px-2 sm:px-3 py-1.5 rounded-md text-[11px] sm:text-xs font-semibold transition-all text-center whitespace-nowrap ${
+                    heroTab === "3d"
+                      ? "bg-[#0B2545] text-white lg:bg-[#F0B000] lg:text-[#0B2545] shadow-sm"
+                      : "text-[#3F4A5A] hover:text-[#0B2545] lg:text-[#DCE6F2] lg:hover:text-white lg:hover:bg-white/10"
+                  }`}
+                >
+                  <span className="sm:hidden">3D Engine</span>
+                  <span className="hidden sm:inline">Interactive 3D</span>
+                </button>
               </div>
             </div>
 
-            <div className="rounded-2xl overflow-hidden shadow-[0_24px_60px_-15px_rgba(0,0,0,0.55)] border border-[#D5DFEA] lg:border-white/15 bg-[#07172D]">
-              <div className="flex items-center justify-between px-4 py-2.5 bg-[#08192F] border-b border-white/10 text-xs text-[#DCE6F2]">
-                <span className="font-semibold tracking-wider uppercase flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#F0B000]" />
-                  {currentHeroMedia.badge}
-                </span>
-                <span className="text-[#A9C4E8] font-mono hidden sm:inline">
-                  {currentHeroMedia.meta}
-                </span>
-              </div>
-              <div className="bg-[#081D3A] p-2.5 sm:p-3">
-                <SkeletonImage
-                  src={currentHeroMedia.image}
-                  alt={currentHeroMedia.alt}
-                  wrapperClassName="w-full aspect-[16/10] rounded-lg overflow-hidden"
-                  className="w-full h-full object-cover"
-                  dark
-                  priority
-                />
-              </div>
-              <div className="px-4 py-3.5 bg-[#08192F] border-t border-white/10 text-xs text-[#DCE6F2] space-y-1">
-                <div className="font-semibold text-[#F0B000] tracking-wider uppercase">
-                  {currentHeroMedia.captionTitle}
+            {heroTab === "3d" ? (
+              <DynamicTurbofanEngine3D />
+            ) : (
+              <div className="rounded-2xl overflow-hidden shadow-[0_24px_60px_-15px_rgba(0,0,0,0.55)] border border-[#D5DFEA] lg:border-white/15 bg-[#07172D]">
+                <div className="flex items-center justify-between px-4 py-2.5 bg-[#08192F] border-b border-white/10 text-xs text-[#DCE6F2]">
+                  <span className="font-semibold tracking-wider uppercase flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-[#F0B000]" />
+                    {currentHeroMedia.badge}
+                  </span>
+                  <span className="text-[#A9C4E8] font-mono hidden sm:inline">
+                    {currentHeroMedia.meta}
+                  </span>
                 </div>
-                <p className="m-0 text-[#A9C4E8] leading-relaxed">
-                  {currentHeroMedia.captionText}
-                </p>
+                <div className="bg-[#081D3A] p-2.5 sm:p-3">
+                  <SkeletonImage
+                    src={currentHeroMedia.image}
+                    alt={currentHeroMedia.alt}
+                    wrapperClassName="w-full aspect-[16/10] rounded-lg overflow-hidden"
+                    className="w-full h-full object-cover"
+                    dark
+                    priority
+                  />
+                </div>
+                <div className="px-4 py-3.5 bg-[#08192F] border-t border-white/10 text-xs text-[#DCE6F2] space-y-1">
+                  <div className="font-semibold text-[#F0B000] tracking-wider uppercase">
+                    {currentHeroMedia.captionTitle}
+                  </div>
+                  <p className="m-0 text-[#A9C4E8] leading-relaxed">
+                    {currentHeroMedia.captionText}
+                  </p>
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
       </section>
